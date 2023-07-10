@@ -1,18 +1,21 @@
 class Solution {
 public:
     int minimumCost(vector<int>& cost) {
-
-       sort(cost.begin(),cost.end());
-        int n=cost.size();
-        int i=n-1;
-        int price=0;
-        while(i>=0)
-        {
-            price+=cost[i];
+        int l= cost.size();
+        if(l == 1) return cost[0];
+        if(l == 2) return (cost[0]+cost[1]);
+        int ans=0;
+        sort(cost.begin(),cost.end());
+        
+        for(int i=l-1; i>=0; i=i-2)
+        { 
             if(i-1>=0)
-                price+=cost[i-1];
-            i-=3;
+            ans+=cost[i]+cost[i-1];
+            else
+                ans+=cost[i];
+            i--;
+            
         }
-        return price;
+        return ans;
     }
 };
