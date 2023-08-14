@@ -1,14 +1,20 @@
 class Solution {
 public:
-    int findKthLargest(vector<int>& nums, int k) {
-        priority_queue<int, vector<int>, greater<int>> mini;
-        for(int i=0; i<nums.size(); i++)
+    
+    // time complexity - nlog(k)
+    
+    int findKthLargest(vector<int>& v, int k) 
+    {
+        priority_queue<int,vector<int>,greater<int>> p;
+        
+        for(int i=0;i<v.size();i++)
         {
-            mini.push(nums[i]);
-
-            if(mini.size()>k)
-            mini.pop();
+            p.push(v[i]);
+            
+            if(p.size()>k)
+                p.pop();
         }
-        return mini.top();
+        
+        return p.top();
     }
 };
