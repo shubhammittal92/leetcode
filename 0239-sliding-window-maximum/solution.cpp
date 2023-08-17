@@ -1,34 +1,25 @@
 class Solution {
 public:
     vector<int> maxSlidingWindow(vector<int>& nums, int k) {
-        vector<int> ans;
-        int i = 0;
-        int j = 0;
-        list<int> l;
-        if(k > nums.size()){
-            ans.push_back(*max_element(nums.begin(), nums.end()));
-            return ans;
+        int n=nums.size();
+        if(n==0)
+        return {};
+        deque<int> deq;
+
+        vector<int> result;
+
+        for(int i=0; i<n; i++)
+        {
+            while(!deq.empty() and deq.front()<=i-k)
+            deq.pop_front();
+            while(!deq.empty() and nums[i] > nums[deq.back()] )
+            deq.pop_back();
+
+            deq.push_back(i);
+
+            if(i>=k-1)
+            result.push_back(nums[deq.front()]);
         }
-        while(j < nums.size()){
-            if(l.empty()){
-                l.push_back(nums[j]);
-            }
-            else{
-                while(!l.empty() && l.back() < nums[j]){
-                    l.pop_back();
-                }
-                l.push_back(nums[j]);
-            }
-            if(j - i + 1 < k)
-                j++;
-            else if(j - i + 1 == k){
-                ans.push_back(l.front());
-                if(nums[i] == l.front())
-                    l.pop_front();
-                i++;
-                j++;
-            }
-        }
-        return ans;
+        return result;
     }
 };
