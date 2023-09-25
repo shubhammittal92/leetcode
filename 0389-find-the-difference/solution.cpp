@@ -1,22 +1,21 @@
 class Solution {
 public:
-    char findTheDifference(string s, string t) 
-    {
-        unordered_map<char, int> mp;
-         // unordered_map<char, int> mp1;
+    char findTheDifference(string s, string t) {
+        unordered_map<char,int> mp;
 
-for(auto c: s)
-mp[c]++;
+        for(char &ch : s)
+        {
+            mp[ch]++;
+        }
 
-for(auto u: t)
-{
- mp[u]--;
-}
-for(auto i : mp){
-			if(i.second == -1 ){
-				return i.first;
-			}
-		}
-  return '0';
+        for(char &ch : t)
+        {
+            mp[ch]--;
+
+            if(mp[ch] < 0)
+            return ch;
+        }
+          return 'x';
+        
     }
 };
