@@ -1,51 +1,47 @@
 class Solution {
 public:
-    int m,n;
-        typedef pair<int,int> p;
-        vector<vector<int>> directions{{0,1},{0,-1},{-1,0},{1,0}};
     vector<vector<int>> updateMatrix(vector<vector<int>>& mat) {
-    m= mat.size();
-    n=mat[0].size();
-    queue<p> que;
-    vector<vector<int>> dist(m,vector<int>(n,-1));
+        int n= mat.size();
+        int m= mat[0].size();
+        vector<vector<int>> dis(n, vector<int>(m,0));
+        vector<vector<int>> v(n,vector<int>(m+1,0));
+        queue<pair<pair<int,int>, int>> q;
 
-    for(int i=0; i<m; i++)
-    {
-        for(int j=0; j<n; j++)
+        for(int i=0; i<n; i++)
         {
-            if(mat[i][j] == 0)
+            for(int j=0; j<m; j++)
             {
-                dist[i][j]=0;
-                que.push({i,j});
+                if(mat[i][j] == 0)
+                {
+                    q.push({{i,j},0});
+                    v[i][j]=1;
+                }
             }
         }
-    }
+        int dr[] = {-1,1,0,0};
+        int dc[] = {0,0,1,-1};
 
-    auto isafe = [](int& i, int& j, int& m, int& n) {
-        return i>=0 and i<m and j>=0 and j<n;
-            };
+        while(!q.empty())
+        {
+            int x= q.front().first.first;
+            int y= q.front().first.second;
+            int steps= q.front().second;
+            q.pop();
 
-            while(!que.empty())
+            dis[x][y] = steps;
+
+            for(int i=0; i<4; i++)
             {
-             p s = que.front();
-             que.pop();
+                int nx = x + dr[i];
+                int ny = y + dc[i];
 
-             for(auto &dir : directions)
-             {
-                 int i = s.first + dir[0];
-                 int j = s.second + dir[1];
-
-                 if(isafe(i,j,m,n)) {
-                     if(dist[i][j] == -1)
-                     {
-                         que.push({i,j});
-                         dist[i][j] = 1 + dist[s.first][s.second];
-                     }
-                 }
-             }
+                if(nx>=0 and nx<n and ny>=0 and ny<m  and mat[nx][ny]==1 and !v[nx][ny])
+                {
+                    v[nx][ny]=1;
+                    q.push({{nx,ny},steps+1});
+                }
             }
-
-            return dist;
-
+        }
+        return dis;
     }
 };
