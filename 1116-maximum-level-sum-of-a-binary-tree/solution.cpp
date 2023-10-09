@@ -11,39 +11,37 @@
  */
 class Solution {
 public:
-int cnt=0;
-map<int,int>mp;
-int p;
-
-map<int,int> ldfs(TreeNode* root)
-{
-    if(root == NULL)
-    return mp;
-      queue<TreeNode*>q;
-        q.push(root);
-        while(!q.empty()){
-            int size=q.size();
-            int s=0;
-            for(int i=0; i<size; i++)
-            {
-                TreeNode* node=q.front();
-                q.pop();
-                s+=node->val;
-                 if(node->left) q.push(node->left);
-                if(node->right) q.push(node->right);
-            }
-            cnt++;
-            mp.insert({s,cnt});
-        }
-        return mp;
-}
     int maxLevelSum(TreeNode* root) {
-        ldfs(root);
-for(auto i:mp)
-p=i.second;
-return p;
-         
+        int maxsum = INT_MIN;
+        int result= 0;
+        queue<TreeNode*> que;
+        que.push(root);
+        int curr=1;
+        while(!que.empty())
+        {
+            int n = que.size();
+            int sum =0;
+            while(n--)
+            {
+                TreeNode* temp = que.front();
+                que.pop();
 
-        
+                sum += temp->val;
+                
+                if(temp->left)
+                que.push(temp->left);
+
+                if(temp->right)
+                que.push(temp->right);
+
+            }
+
+            if(sum > maxsum){
+            maxsum = sum;
+            result = curr;
+            }
+            curr++;
+        }
+        return result;
     }
 };
