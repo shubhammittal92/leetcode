@@ -11,40 +11,32 @@
  */
 class Solution {
 public:
+int xdepth, ydepth, xparent, yparent;
+
+void depth(TreeNode* root, int x, int y, int dep, int par_val)
+{
+    if(root== NULL) return;
+
+    if(root->val == x) {
+        xdepth=dep;
+        xparent=par_val;
+        return;
+    }
+    if(root->val==y)
+    {
+        ydepth=dep;
+        yparent=par_val;
+        return;
+    }
+
+    depth(root->left,x,y,dep+1,root->val);
+    depth(root->right,x,y,dep+1,root->val);
+    
+}
     bool isCousins(TreeNode* root, int x, int y) {
-        if(root == NULL)
+        if(root->val==x || root->val==y) return false;
+        depth(root,x,y,0,0);
+        if(xdepth==ydepth && xparent!=yparent) return true;
         return false;
-        queue<TreeNode* > queue;
-        queue.push(root);
-        while(!queue.empty())
-        {
-            int size = queue.size();
-            bool isAexist = false;
-            bool isBexist = false;
-            for(int i=0; i<size; i++)
-
-            {
-                TreeNode *curr = queue.front();
-                queue.pop();
-                if(curr->val == x) isAexist = true;
-                if(curr->val == y) isBexist = true;
-                if(curr->left!=NULL && curr->right!=NULL){
-                if(curr->left->val == x && curr->right->val == y){
-                    cout<<"1";
-                return false;}
-                     if(curr->left->val == y && curr->right->val == x){
-                         cout<<"2";
-                return false;}}
-                if(curr->left!=NULL)
-                queue.push(curr->left);
-
- if(curr->right!=NULL)
-                queue.push(curr->right);
-                }
-                if(isAexist && isBexist) return true;
-
-            }
-            return false;
-
     }
 };
