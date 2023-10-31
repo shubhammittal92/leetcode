@@ -11,36 +11,34 @@
 class Solution {
 public:
     ListNode* removeZeroSumSublists(ListNode* head) {
-        int prefixsum =0;
+        int prefixsum = 0;
         unordered_map<int, ListNode*> mp;
         ListNode* dummy = new ListNode(0);
         dummy->next = head;
-        mp[0] = dummy;
+        mp[0]=dummy;
+
         while(head)
         {
             prefixsum += head->val;
-
             if(mp.find(prefixsum) != mp.end())
             {
                 ListNode* p = mp[prefixsum];
                 ListNode* start = p;
                 int psum = prefixsum;
 
-                while(start!=head)
+                while(start != head)
                 {
-                    start=start->next;
-                    psum+=start->val;
-                    if(start!=head)
+                    start = start->next;
+                    psum += start->val;
+                    if(start != head)
                     mp.erase(psum);
-                }
-                p->next = start->next;
-
+                                    }
+                                    p->next = start->next;
             }
-            else{
-                mp[prefixsum]=head;            }
-                head=head->next;
+            else
+            mp[prefixsum] = head;
+            head=head->next;
         }
         return dummy->next;
-
     }
 };
