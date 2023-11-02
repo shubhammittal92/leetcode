@@ -11,21 +11,29 @@
  */
 class Solution {
 public:
-int s(TreeNode* root, int &v)
-{
-    if(root == NULL) return 0;
-    v++;
-    return root->val + s(root->right,v) + s(root->left,v);
-}
-int ct=0;
+    int result;
+    pair<int,int> solve(TreeNode* root)
+    {
+        if(!root)
+        return {0,0};
+
+         pair<int, int> p1= solve(root->left);
+         pair<int, int> p2 = solve(root->right);
+
+        int totalsum = p1.first + p2.first + root->val;
+        int totalcount = p1.second + p2.second + 1;
+
+        int avg = totalsum/totalcount;
+
+if(avg == root->val)
+result += 1;
+
+return {totalsum,totalcount};
+    }
+
     int averageOfSubtree(TreeNode* root) {
-        if(root == NULL) return 0;
-        int v=0;
-        int x =s(root,v);
-        if(root->val == (x/v))
-        ct++;
-        averageOfSubtree(root->right);
-        averageOfSubtree(root->left);
-        return ct;
+        result=0;
+        solve(root);
+        return result;
     }
 };
