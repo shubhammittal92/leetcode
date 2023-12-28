@@ -1,20 +1,34 @@
 class Solution {
 public:
-    long long minimumTime(vector<int>& time, int totalTrips) {
-        long long l= 0, r=100000000000000, ans=r;
-        while(l<r){
-            long long mid=(l+r)/2;
-            long long cnt=0;
-            for(int i=0; i<time.size(); i++){
-                cnt+=(mid/time[i]);
-
-            }
-
-            if(cnt>=totalTrips)
-            ans=min(ans,mid), r=mid;
-            else
-            l=mid+1;
+    bool possible(vector<int>& time, long long givenTime, int totalTrips) {
+        long long actualTrips = 0;
+        
+        for(int &t : time) {
+            actualTrips += givenTime/t;
         }
-        return ans;
+        
+        return actualTrips >= totalTrips;
+    }
+    
+    long long minimumTime(vector<int>& time, int totalTrips) {
+        int n = time.size();
+        
+        long long l = 1;
+        long long r = (long long) *min_element(begin(time), end(time)) * totalTrips;
+        
+        while(l < r) {
+            
+            long long mid_time = l + (r - l)/2;
+            
+            if(possible(time, mid_time, totalTrips)) {
+                r = mid_time;
+            } else {
+                l = mid_time + 1;
+            }
+            
+        }
+        
+        return l;
+        
     }
 };
