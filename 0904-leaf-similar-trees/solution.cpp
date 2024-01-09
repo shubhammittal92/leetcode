@@ -11,28 +11,23 @@
  */
 class Solution {
 public:
-    vector<int>ans1;
-        vector<int>ans2;
-void inorder(TreeNode* root,  vector<int>&ans){
-    
-              if(root == NULL)
-              return;
 
-        if(root->left==NULL && root->right==NULL)
-            ans.push_back(root->val);
-            
-inorder(root->left, ans);
-inorder(root->right, ans);
-    
+void inorder(TreeNode* root, string& s)
+{
+    if(root == NULL) return;
+
+    if(root->left == NULL and root->right == NULL){
+    s+=to_string(root->val) + "=";
+    return;
     }
-
+    inorder(root->left,s);
+    inorder(root->right,s);
+}
     bool leafSimilar(TreeNode* root1, TreeNode* root2) {
-        vector<int>ans1;
-        vector<int>ans2;
- inorder( root1,ans1); inorder(root2,ans2);
-if(ans1 == ans2)
-return true;
-else
-return false;
+        string s1 = "";
+        string s2 = "";
+        inorder(root1,s1);
+        inorder(root2,s2);
+        return s1==s2;
     }
-    };
+};
