@@ -11,34 +11,27 @@
  */
 class Solution {
 public:
-int maxdiff;
-void findmaxdiffutil(TreeNode* root, TreeNode* child)
+
+
+int findm(TreeNode* root, int minv, int maxv)
 {
-    if(root == NULL|| child == NULL) return;
+    if(!root)
+    return abs(minv-maxv);
 
-    maxdiff = max(maxdiff, abs(root->val- child->val));
+    minv=min(root->val,minv);
+    maxv=max(root->val,maxv);
 
-    findmaxdiffutil(root, child->left);
-    findmaxdiffutil(root, child->right);
+    int l=findm(root->left, minv, maxv);
+    int r= findm(root->right, minv,maxv);
+
+    return max(l,r);
+
+
 }
-
-void findmaxdiff(TreeNode* root)
-{
-    if(root == NULL)
-    return;
-    findmaxdiffutil(root, root->left);
-    findmaxdiffutil(root, root->right);
-
-    findmaxdiff(root->left);
-    findmaxdiff(root->right);
-}
-
-
-
     int maxAncestorDiff(TreeNode* root) {
-    maxdiff = -1;
-    findmaxdiff(root);
-    return maxdiff;
-        
+        int minv = root->val;
+        int maxv = root->val;
+
+        return findm(root, minv, maxv);
     }
 };
