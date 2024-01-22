@@ -1,36 +1,37 @@
 class Solution {
 public:
-unordered_set<string> st;
+    unordered_set<string> st;
+      int n;
 int t[51];
-int n;
-int solve(string &s, int idx) {
-    if(idx >= n)
-    return 0;
-    
-    if(t[idx]!=-1)
-    return t[idx];
-    string curstr = "";
-    int minExtra = n;
+      int solve(int idx, string &s)
+      {
+          if(idx >= n)
+          return 0;
+if(t[idx] != -1)
+            return t[idx];
 
-    for(int i=idx; i< s.size(); i++)
+          string currstr = "";
+          int mini = n;
 
-    {
-        curstr.push_back(s[i]);
-         int currExtra = (st.find(curstr) == st.end()) ? curstr.length() : 0;
-            int nextExtra = solve(s, i + 1);
-            int totalExtra = currExtra+ nextExtra;
-            
-            minExtra = min(minExtra, totalExtra);
-    }
-    return t[idx] =  minExtra;
-}
+          for(int i=idx; i<n; i++)
+          {
+              currstr.push_back(s[i]);
+              int curr = (st.find(currstr) ==st.end()) ? currstr.length() : 0;
+              int next = solve(i+1,s);
+              int tot = curr+next;
+              mini = min(mini,tot);
+          }
+          return t[idx] =  mini;
+      }
+
     int minExtraChar(string s, vector<string>& dictionary) {
-        n= s.length();
-        memset(t , -1, sizeof(t));
-        for(string &words : dictionary) {
-            st.insert(words);
-        }
+        n=s.length();
+  memset(t, -1, sizeof(t));
+        for(string &word : dictionary)
+            st.insert(word);
 
-        return solve(s, 0);
+            return solve(0,s);
+        
+
     }
 };
