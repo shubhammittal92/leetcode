@@ -1,8 +1,9 @@
 class Solution {
 public:
+
 bool hascommon(string &s1, string &s2)
 {
-    int arr[26]={0};
+    int arr[26] = {0};
 
     for(char &ch : s1)
     {
@@ -10,45 +11,39 @@ bool hascommon(string &s1, string &s2)
         return true;
         arr[ch-'a']++;
     }
-
-    for(char &ch: s2)
+    for(char &ch : s2)
     {
         if(arr[ch-'a'] > 0)
         return true;
     }
-
     return false;
 }
-unordered_map<string, int> mp;
+  unordered_map<string, int> mp;
+  int solve(int idx, vector<string>& arr, string temp, int n)
+  {
+      if(idx >= n)
+      return temp.size();
 
-int solve(int idx, vector<string>&arr, string temp, int n)
-{
-    if(idx>=n)
-    return temp.size();
+      if(mp.find(temp) != mp.end())
+      return mp[temp];
 
-
-    if(mp.find(temp)!=mp.end())
-    return mp[temp];
-
-    int include=0;
-    int exclude=0;
-    if(hascommon(arr[idx], temp))
-    {
-        exclude=solve(idx+1,arr,temp,n);
-    }
-
-    else{
-        exclude= solve(idx+1,arr,temp,n);
-        include= solve(idx+1,arr,temp+arr[idx],n);
-    }
-    return mp[temp] = max(include, exclude);
-}
+      int include = 0;
+      int exclude = 0;
+      if(hascommon(arr[idx], temp))
+      {
+          exclude = solve(idx+1,arr,temp,n);
+      }
+      else{
+          exclude = solve(idx+1,arr,temp,n);
+          temp += arr[idx];
+          include = solve(idx+1, arr,temp,n);
+      }
+      return mp[temp] = max(include,exclude);
+  }
     int maxLength(vector<string>& arr) {
         string temp = "";
         mp.clear();
-
-        int n= arr.size();
-
+        int n = arr.size();
         return solve(0,arr,temp,n);
     }
 };
