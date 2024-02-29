@@ -12,7 +12,7 @@
 class Solution {
 public:
     bool isEvenOddTree(TreeNode* root) {
-        if(root==NULL)
+        if(root == NULL)
         return false;
 
         queue<TreeNode*> q;
@@ -33,33 +33,29 @@ public:
                 if(front->right)
                 q.push(front->right);
             }
-
-            if(level ==0 || level%2 == 0)
+            if(level == 0 || level%2 == 0)
             {
-                for(int i=0; i<temp.size(); i++)
+                for(int i=0;  i<temp.size(); i++)
                 {
                     if(temp[i]%2==0)
                     return false;
                 }
-
                 for(int i=0; i<temp.size()-1; i++)
-            {
-                if(temp[i]>=temp[i+1])
-                return false;
-            }
-
+                {
+                    if(temp[i] >= temp[i+1])
+                    return false;
+                }
             }
             else{
                 for(int i=0; i<temp.size(); i++)
                 {
                     if(temp[i]%2!=0)
                     return false;
-
                 }
 
                 for(int i=0; i<temp.size()-1; i++)
                 {
-                    if(temp[i]<=temp[i+1])
+                    if(temp[i] <= temp[i+1])
                     return false;
                 }
             }
