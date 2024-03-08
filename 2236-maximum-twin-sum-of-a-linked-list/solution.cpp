@@ -12,33 +12,32 @@ class Solution {
 public:
     int pairSum(ListNode* head) {
         ListNode* mid = NULL;
+
         ListNode* slow = head;
         ListNode* fast = head;
         while(fast and fast->next)
         {
-            slow = slow->next;
-            fast = fast->next->next;
+            slow=slow->next;
+            fast=fast->next->next;
         }
-
         mid=slow;
-
-        ListNode* nextnode = NULL;
+        ListNode* nextNode = NULL;
         ListNode* prev = NULL;
         while(mid)
         {
-            nextnode = mid->next;
+            nextNode= mid->next;
             mid->next = prev;
             prev = mid;
-            mid = nextnode;
+            mid= nextNode;
         }
-        ListNode* curr = head;
+         ListNode* curr = head;
         int result = 0;
-        while(prev)
-        {
-            result = max(result,curr->val + prev->val);
-            curr=curr->next;
-            prev=prev->next;
+        while(prev) {
+            result = max(result, curr->val + prev->val);
+            curr = curr->next;
+            prev = prev->next;
         }
+        
         return result;
     }
 };
