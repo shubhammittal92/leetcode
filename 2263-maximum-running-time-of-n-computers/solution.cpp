@@ -10,9 +10,9 @@ public:
         
         for(int i = 0; i<batteries.size(); i++) {
             
-            target -= min((ll)batteries[i], mid_time);
+            sum += min((ll)batteries[i], mid_time);
             
-            if(target <= 0)
+            if(sum >= target)
                 return true;
             
         }
