@@ -1,18 +1,20 @@
 class Solution {
 public:
     int numSubarraysWithSum(vector<int>& nums, int goal) {
-        int n=nums.size(), i=0, sum=0, ans=0;
+        int n = nums.size();
         unordered_map<int,int> mp;
-        while(i < n)
+        int result = 0;
+        int currsum = 0;
+        mp[0] = 1;
+        for(int &num : nums)
         {
-            sum+=nums[i];
-            if(sum == goal)
-            ans++;
-            if(mp.find(sum-goal)!=mp.end())
-            ans += mp[sum-goal];
-            mp[sum]++;
-            i++;
+            currsum += num;
+            int rem  =currsum - goal;
+            if(mp.find(rem) != mp.end())
+                 result += mp[rem];
+
+                 mp[currsum]++;
         }
-        return ans;
+        return result;
     }
 };
