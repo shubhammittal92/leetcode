@@ -1,34 +1,27 @@
 class Solution {
 public:
     string removeKdigits(string num, int k) {
-        stack<char> st;
-        st.push(num[0]);
-        for(int i=1; i<num.size(); i++)
+        string result ="";
+        int n = num.length();
+
+        for(int i=0; i<n; i++)
         {
-            char c = num[i];
-            while(k > 0 and !st.empty() and st.top() > c)
+            while(result.length() > 0 and result.back() > num[i] and k > 0 )
             {
-                st.pop();
+                result.pop_back();
                 k--;
             }
-            st.push(c);
-            if(st.size()==1 and st.top()=='0')
-            st.pop();
+            if(result.length() > 0 || num[i] != '0')
+            result.push_back(num[i]);
         }
-        while(k > 0 and !st.empty())
+
+        while(result.length() >0 and k > 0 )
         {
-            st.pop();
+            result.pop_back();
             k--;
         }
-
-        string ans="";
-        while(!st.empty())
-        {
-            ans += st.top();
-            st.pop();
-        }
-
-        reverse(ans.begin(),ans.end());
-        return ans.size()==0 ? "0" : ans;
+        if(result == "")
+        return "0";
+return result;
     }
 };
