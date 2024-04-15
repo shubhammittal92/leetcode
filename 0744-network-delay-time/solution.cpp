@@ -1,40 +1,52 @@
 class Solution {
 public:
     int networkDelayTime(vector<vector<int>>& times, int n, int k) {
-        vector<pair<int, int>> adj[n+1];
-        for(auto it:times)
-        {
-            adj[it[0]].push_back({it[1],it[2]});
+        
+        unordered_map<int, vector<pair<int, int>>> adj;
+        for(auto &vec : times) {
+            
+            int u = vec[0];
+            int v = vec[1];
+            int w = vec[2];
+            
+            adj[u].push_back({v, w});
+            
         }
+        
+        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
 
+	vector<int> result(n+1, INT_MAX);
 
-        vector<int> dis(n+1, 1e9);
-        dis[k]=0;
-        priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
-        pq.push({0,k});
-        while(!pq.empty())
-        {
-            auto it = pq.top();
-            pq.pop();
-            int dist=it.first;
-            int node=it.second;
-            for(auto it:adj[node]){
-                int adjnode= it.first;
-                int wt = it.second;
-                if(dis[adjnode] > wt + dist){
-                    dis[adjnode] = wt+dist;
-                    pq.push({dist+wt , adjnode});
-            }
-        }
-    }
+	result[k] = 0;
+	pq.push({0, k});
 
-       int ans  =0;
-        for(int i =1;i<dis.size();++i){
-            ans = max(ans , dis[i]);
-        }
-        if(ans == 1e9) return -1;
-        return ans;
+	while(!pq.empty()) {
 
+	    int d  = pq.top().first;
+	    int node = pq.top().second;
+	    pq.pop();
 
+	    for(auto &vec : adj[node]) {
+
+		int adjNode = vec.first;
+		int dist    = vec.second;
+
+		if(d + dist < result[adjNode]) {
+
+		    result[adjNode] = d + dist;
+		    pq.push({d+dist, adjNode});
+
+		}
+
+	    }
+
+	}
+        
+        int ans = INT_MIN;
+        
+        for(int i = 1; i <= n; i++)
+            ans = max(ans, result[i]);
+        
+	return ans == INT_MAX ? -1 : ans;
     }
 };
