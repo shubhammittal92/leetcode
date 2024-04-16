@@ -11,35 +11,34 @@
  */
 class Solution {
 public:
+    TreeNode* add(TreeNode* root, int val, int depth, int curr)
+    {
+        if(!root)
+        return NULL;
 
-       TreeNode* add(TreeNode* root, int val, int depth, int curr)
-       {
-           if(!root)
-           return NULL;
+        if(curr == depth-1)
+        {
+            TreeNode* ltemp  = root->left;
+            TreeNode* rtemp = root->right;
 
+            root->left = new TreeNode(val);
+            root->right = new TreeNode(val);
+            root->left->left = ltemp;
+            root->right->right = rtemp;
 
-           if(curr == depth-1)
-           {
-               TreeNode* ltemp = root->left;
-               TreeNode* rtemp = root->right;
+            return root;
+        }
 
-               root->left = new TreeNode(val);
-               root->right = new TreeNode(val);
-               root->left->left = ltemp;
-               root->right->right = rtemp;
-
-               return root;
-           }
-              root->left  = add(root->left, val, depth, curr+1);
+        root->left = add(root->left, val, depth, curr+1);
         root->right = add(root->right, val, depth, curr+1);
-        
         return root;
-       }
+    }
     TreeNode* addOneRow(TreeNode* root, int val, int depth) {
-        if(depth == 1){
-           TreeNode* newRoot = new TreeNode(val);
-           newRoot->left = root;
-           return newRoot;
+        if(depth == 1)
+        {
+            TreeNode* newroot = new TreeNode(val);
+            newroot->left  =root;
+            return newroot;
         }
         return add(root, val, depth, 1);
     }
