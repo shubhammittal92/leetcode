@@ -1,29 +1,20 @@
 class Solution {
 public:
-int t[1001][1001];
-
-bool solve(string &s, int l, int r)
-{
-    if(l>=r)
-    return 1;
-
-    if(t[l][r] != -1)
-    return t[l][r];
-
-        if(s[l] == s[r]) {
-            return t[l][r] = solve(s, l+1, r-1);
+    bool solve(string &s, int l, int r)
+    {
+        while(l<=r)
+        {
+            if(s[l] != s[r])
+            return false;
+            l++;
+            r--;
         }
-
-        return t[l][r] = false;
-
-}
+        return true;
+    }
     string longestPalindrome(string s) {
-        int n= s.length();
-
-        int maxlen= INT_MIN;
-        int startingindex = 0;
-        memset(t,-1,sizeof(t));
-
+        int n = s.length();
+        int maxlen = INT_MIN;
+        int start = 0;
         for(int i=0; i<n; i++)
         {
             for(int j=i; j<n; j++)
@@ -32,12 +23,13 @@ bool solve(string &s, int l, int r)
                 {
                     if(j-i+1 > maxlen)
                     {
-                        startingindex=i;
-                        maxlen= j-i+1;
+                        start=i;
+                        maxlen=j-i+1;
+
                     }
                 }
             }
         }
-        return s.substr(startingindex, maxlen);
+        return s.substr(start,maxlen);
     }
 };
