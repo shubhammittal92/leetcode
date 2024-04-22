@@ -1,31 +1,29 @@
 class Solution {
 public:
-    
-    void dfs(int src, vector<int> adj[], vector<int> &vis, set<int> &st, int &cnt){
-
-        vis[src] = 1;
-        for(auto i: adj[src]){
-            if(!vis[i] && !st.count(i)){
-                dfs(i, adj, vis, st, cnt);
-            }
-        }
+     int cnt=0;
+     void dfs(int curr, vector<vector<int>> &adj, vector<int> &vis)
+     {
+        vis[curr]=1;
         cnt++;
-    }
-    
-    int reachableNodes(int n, vector<vector<int>>& edges, vector<int>& restricted) {
-        
-        vector<int> adj[n];
-        
-        for(auto i: edges){
-            adj[i[1]].push_back(i[0]);
-            adj[i[0]].push_back(i[1]);
+
+        for(auto node: adj[curr])
+        {
+            if(vis[node] == 0)
+            dfs(node, adj, vis);
         }
-        
-        set<int> st(restricted.begin(), restricted.end());
-        
-        vector<int> vis(n, 0);
-        int c = 0;
-        dfs(0, adj, vis, st, c);
-        return c;
+        return;
+     }
+    int reachableNodes(int n, vector<vector<int>>& e, vector<int>& restricted) {
+        vector<int> vis(n,0);
+        for(int i=0; i<restricted.size(); i++)
+        vis[restricted[i]]++;
+
+        vector<vector<int>> adj(n);
+        for(int i=0; i<n-1; i++)
+        adj[e[i][0]].push_back(e[i][1]), adj[e[i][1]].push_back(e[i][0]);
+
+        dfs(0,adj, vis);
+
+        return cnt;
     }
 };
