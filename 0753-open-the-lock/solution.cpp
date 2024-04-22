@@ -1,47 +1,55 @@
 class Solution {
 public:
-    int openLock(vector<string>& deadends, string target) {
-        unordered_set<string> dead(deadends.begin(), deadends.end());
-
-        queue<pair<string, int>> q;
-        unordered_set<string> visited;
-
-        if(dead.find("0000") == dead.end())
-        {
-            q.push({"0000",0});
-            visited.insert("0000");
-        }
-
-        while(!q.empty())
-        {
-            pair<string,int> current  =q.front();
-            q.pop();
-
-            string s = current.first;
-            int counts = current.second;
-
-            if(s == target)
-            return current.second;
-
-            for(int i=0; i<4; i++)
-            {
-                string temp1,temp2;
-     temp1=s.substr(0,i) + to_string((s[i]-'0' + 1)%10) + s.substr(i+1);
-     temp2=s.substr(0,i) + to_string((s[i]-'0' - 1+10)%10) + s.substr(i+1);
-
-     if(dead.find(temp1) == dead.end() and visited.find(temp1) == visited.end())
-          {
-              q.push({temp1,counts+1});
-              visited.insert(temp1);
-          }
-
-    if(dead.find(temp2) == dead.end() and visited.find(temp2) == visited.end())
+    void fill(queue<string>& que, string& curr, unordered_set<string>& dead)
     {
-        q.push({temp2, counts+1});
-        visited.insert(temp2);
-    }
+        for(int i=0; i<4; i++)
+        {
+            char ch = curr[i];
+
+            char dec = ch=='0' ? '9' : ch-1;
+            char inc = ch=='9' ? '0' : ch+1;
+
+            curr[i] = dec;
+            if(!dead.count(curr))
+            {
+                dead.insert(curr);
+                que.push(curr);
             }
+            curr[i] = inc;
+            if(!dead.count(curr))
+            {
+                dead.insert(curr);
+                que.push(curr);
+            }
+            curr[i] = ch;
+        }
+    }
+    int openLock(vector<string>& deadends, string target) {
+        unordered_set<string> dead(begin(deadends), end(deadends));
+
+        string start = "0000";
+        if(dead.count(start))
+        return -1;
+
+        queue<string> que;
+        que.push(start);
+
+        int level=0;
+        while(!que.empty())
+        {
+            int n = que.size();
+            while(n--)
+            {
+                string curr = que.front();
+                que.pop();
+                if(curr == target)
+                return level;
+
+                fill(que, curr, dead);
+            }
+            level++;
         }
         return -1;
-    }
+        }
+    
 };
