@@ -8,12 +8,12 @@ public:
 
         for(int i=0; i<n; i++)
         {
-            if(indegree[i] ==0)
+            if(indegree[i] == 0)
             {
                 count++;
                 ans=i;
             }
         }
-        return count>1? -1:ans;
+        return count>1 ? -1: ans;
     }
 };
