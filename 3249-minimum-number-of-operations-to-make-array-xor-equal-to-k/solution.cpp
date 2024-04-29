@@ -1,25 +1,29 @@
 class Solution {
 public:
     int minOperations(vector<int>& nums, int k) {
-         int n = nums.size();
-        int xorResult = 0;
-
-        // Find XOR of all elements in the array
-        for (int num : nums) {
-            xorResult ^= num;
+        vector<int>onecount(32,0);
+        for(int num : nums)
+        {
+            for(int i=0; i<32; i++)
+            {
+                if(num & (1<<i))
+                onecount[i]++;
+            }
         }
 
-        // XOR the result with k
-        xorResult ^= k;
-
-        int flips = 0;
-
-        // Count the number of set bits in the XOR result
-        while (xorResult > 0) {
-            flips += (xorResult & 1);
-            xorResult >>= 1;
+        int ans=0;
+        for(int i=0; i<32; i++)
+        {
+            if(k & (1<<i))
+            {
+                if(onecount[i] % 2 == 0)
+                ans++;
+            }
+            else{
+                if(onecount[i] % 2 !=0)
+                ans++;
+            }
         }
-
-        return flips;
+        return ans;
     }
 };
