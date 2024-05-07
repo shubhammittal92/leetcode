@@ -45,7 +45,7 @@ public:
         return dummy -> next; 
     }
     ListNode* doubleIt(ListNode* head) {
-          // Node* first = NULL;
+         ;
         
         head=reverse(head);
         
