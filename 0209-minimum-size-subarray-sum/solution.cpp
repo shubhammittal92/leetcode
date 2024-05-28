@@ -1,25 +1,24 @@
 class Solution {
 public:
     int minSubArrayLen(int target, vector<int>& nums) {
-        int n=nums.size();
-        int i=0, j=0;
+        int n  =nums.size();
+        int i=0,j=0;
+        int mini  = INT_MAX;
 
-        int minl = INT_MAX;
-
-        int sum=0;
-        while(j<n)
+        int sum =0;
+        while(j < n)
         {
-            sum+= nums[j];
+            sum += nums[j];
 
             while(sum >= target)
             {
-                minl = min(minl, j-i+1);
+                mini = min(mini,j-i+1);
                 sum -= nums[i];
                 i++;
+
             }
-        
-        j++;
+            j++;
         }
-        return minl == INT_MAX ? 0: minl;
+        return mini == INT_MAX ? 0 : mini;
     }
 };
