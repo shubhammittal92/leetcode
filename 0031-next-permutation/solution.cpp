@@ -1,24 +1,28 @@
 class Solution {
 public:
-    void nextPermutation(vector<int>& nums) {
-        int n = nums.size();
-        
-        int i = n-1;
-        for(; i>0; i--) {
-            if(nums[i] > nums[i-1]) {
+    void nextPermutation(vector<int>& arr) {
+        int index = -1;
+        int n = arr.size();
+
+            for(int i=n-2; i>=0; i--){
+            if(arr[i]<arr[i+1]) {
+                index = i;
                 break;
             }
         }
-        if(i != 0) {
-            int index = i;
-            for(int j = n-1; j>=i; j--) {
-                if(nums[j] > nums[i-1]) {
-                    index = j;
-                    break;
-                }
-            }
-            swap(nums[i-1], nums[index]);
+
+        if(index==-1) {
+            reverse(arr.begin(),arr.end());
+            return;
         }
-        reverse(nums.begin()+i, nums.end());
+        for(int i=n-1; i>=0; i--){
+            if(arr[i]>arr[index]) {
+                swap(arr[index],arr[i]) ;
+                break;
+            } 
+        }
+        reverse(arr.begin()+index+1, arr.end());
+
+
     }
 };
