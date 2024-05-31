@@ -1,18 +1,26 @@
 class Solution {
 public:
     vector<int> singleNumber(vector<int>& nums) {
-         int l = nums.size();
-        map<int,int>mp;
-        vector<int>ans;
-        for(int i=0; i<l; i++)
+        long long xor_r = 0;
+
+        for(int &num : nums)
+        xor_r ^= num;
+
+        int mask = (xor_r)&(-xor_r);
+
+
+        int groupa = 0;
+        int groupb =0;
+
+        for(int &num : nums)
         {
-        mp[nums[i]]++;
+            if(num & mask)
+            groupa ^= num;
+            else
+            groupb ^= num;
+
         }
-        for(auto it:mp)
-        {
-            if(it.second==1)
-            ans.push_back(it.first);
-        }
-        return ans;
+
+        return {groupa, groupb};
     }
 };
