@@ -1,17 +1,27 @@
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-              priority_queue<int, vector<int> , greater<int>> pq;
-              for(int i=0; i<m; i++)
-              pq.push(nums1[i]);
-              for(int j=0; j<n; j++)
-              pq.push(nums2[j]);
-              nums1.clear();
-              while(!pq.empty()){
-                  nums1.push_back(pq.top());
-                  pq.pop();
-              }       
+        int left=m-1;
+        int right=0;
+        while(left >= 0 and right < n)
+        {
+            if(nums1[left] > nums2[right])
+            {
+                swap(nums1[left], nums2[right]);
+                left--;
+                right++;
 
-              return;
+            }
+            else
+            {
+                break;
+            }
+        }
+         sort(nums1.begin(), nums1.begin()+m); // Sorting till m^th index
+        sort(nums2.begin(), nums2.end());
+
+        for(int i=m; i<m+n; i++){
+            nums1[i] = nums2[i-m];
+        }
     }
 };
