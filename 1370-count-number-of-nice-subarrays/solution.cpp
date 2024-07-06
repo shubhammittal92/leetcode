@@ -2,40 +2,35 @@ class Solution {
 public:
     int numberOfSubarrays(vector<int>& nums, int k) {
         for(auto &num:nums)
-            if(num%2)
-                num=1;
-            else
-                num=0;
-         return atMost(nums,k)-atMost(nums,k-1);
-
-
-
-
+             if(num%2)
+             num=1;
+             else
+             num=0;
+        return atmost(nums,k)-atmost(nums,k-1);
     }
 
 
-    int atMost(vector<int>&nums,int k)
+
+    int atmost(vector<int>&nums,int k)
     {
         int i=0;
         int j=0;
         int result=0;
         int sum=0;
-         while(j<nums.size())
+        while(j<nums.size())
         {
-              sum+=nums[j];
-            
-           
-                while(sum>k)
-                {
-                    
-                    sum-=nums[i];
-                    i++;
-                }
-           
-                result+=j-i+1;
-                j++;
-            
+            sum += nums[j];
+
+            while(sum>k)
+            {
+                sum -= nums[i];
+                i++;
+            }
+
+            result += j-i+1;
+            j++;
         }
+
         return result;
     }
 };
