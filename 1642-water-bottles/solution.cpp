@@ -1,16 +1,17 @@
 class Solution {
 public:
     int numWaterBottles(int numBottles, int numExchange) {
-        int count =0;
-        int reminder,quot=numExchange;
-        count+=numBottles;
-              while(numBottles>=numExchange){
-                  int quot= numBottles/numExchange;
-                  int reminder= numBottles%numExchange;
-                    count+=quot;
-numBottles=quot+reminder;
-    }
-    return count;
-    
+        int consumed = 0;
+
+        while(numBottles >= numExchange) {
+
+            consumed   += numExchange;
+            numBottles -= numExchange;
+
+            numBottles += 1;
+
+        }
+
+        return consumed + numBottles;
     }
 };
