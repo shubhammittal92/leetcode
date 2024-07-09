@@ -9,10 +9,12 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        if(headA ==NULL || headB == NULL)
+        if(headA == NULL || headB == NULL)
         return NULL;
+
         ListNode* a = headA;
         ListNode* b = headB;
+
         while(a!=b)
         {
             if(a == NULL) a = headB;
@@ -21,6 +23,5 @@ public:
             else b = b->next;
         }
         return a;
-        
     }
 };
