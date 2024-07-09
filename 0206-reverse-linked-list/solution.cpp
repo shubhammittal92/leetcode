@@ -10,20 +10,16 @@
  */
 class Solution {
 public:
-
-
-ListNode* reversesolve(ListNode* head)
-{
-    if(!head || !head->next)
-    return head;
-
-    ListNode* last = reversesolve(head->next);
-    head->next->next = head;
-    head->next = NULL;
-
-    return last;
-}
     ListNode* reverseList(ListNode* head) {
-        return reversesolve(head);
+        ListNode *nextNode, *prevNode =  NULL;
+
+        while(head)
+        {
+            nextNode = head->next;
+            head->next  = prevNode;
+            prevNode = head;
+            head= nextNode;
+        }
+        return prevNode;
     }
 };
