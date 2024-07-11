@@ -1,19 +1,18 @@
 class Solution {
 public:
     int maxProduct(vector<int>& nums) {
-        int ans = nums[0];
-        int ma = ans;
-        int mi = ans;
+        long long pre = 1, suff = 1;
+        long long ans = INT_MIN;
         int n = nums.size();
-        for(int i=1; i<n; i++)
-        {
-            if(nums[i] < 0)
-            {
-                swap(ma,mi);
-            }
-            ma=max(nums[i], ma*nums[i]);
-            mi = min(nums[i], mi*nums[i]);
-            ans=max(ans,ma);
+        for(int i = 0; i < n; i++) {
+            if(pre == 1000000000 || suff == 1000000000) break;
+            if(pre == 0) pre = 1;
+            if(suff == 0) suff = 1;
+
+            pre = pre * nums[i];
+            suff = suff * nums[n - i - 1];
+
+            ans = max(ans, max(pre, suff));
         }
         return ans;
     }
