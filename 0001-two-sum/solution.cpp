@@ -7,7 +7,7 @@ public:
         {
             int val = target-nums[i];
             if(mp.find(val) == mp.end())
-            mp[nums[i]] = i;
+            mp[nums[i]]=i;
             else{
                 ans.push_back(mp[val]);
                 ans.push_back(i);
