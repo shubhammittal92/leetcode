@@ -7,7 +7,7 @@ public:
               if(reachable<i)
               return false;
               reachable=max(reachable,i+nums[i]);
-
+cout<<reachable;
         }
         return true;
     }
