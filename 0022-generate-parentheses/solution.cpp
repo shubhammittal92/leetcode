@@ -1,29 +1,31 @@
 class Solution {
 public:
-      vector<string> res;
-      void solve(string as, int open, int close)
-      {
-          if(open == 0 and close == 0)
-          {
-              res.push_back(as);
-              return;
-          }
+    vector<string> result;
 
-          if(open !=0)
-          {
-              solve(as+'(', open-1,close);
-          }
-
-          if(close>open)
-          {
-              solve(as + ')',open,close-1);
-          }
-          return;
-      }
+    void solve(int n, string curr, int open, int close)
+    {
+         if(curr.length() == 2*n) {
+            result.push_back(curr);
+            return;
+        }
+        
+        if(open < n) {
+            curr.push_back('(');
+            solve(n, curr, open+1, close);
+            curr.pop_back();
+        }
+        if(close < open) {
+            curr.push_back(')');
+            solve(n, curr, open, close+1);
+            curr.pop_back();
+        }
+    }
+    
     vector<string> generateParenthesis(int n) {
-        int open = n, close = n;
-        string as = "";
-        solve(as,open, close);
-        return res;
+        string  curr = "";
+
+        solve(n,curr,0,0);
+
+        return result;
     }
 };
