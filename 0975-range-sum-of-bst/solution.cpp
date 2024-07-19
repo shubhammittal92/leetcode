@@ -16,11 +16,11 @@ public:
         return 0;
 
         if(root->val >= low and root->val <= high)
-        return root->val +  rangeSumBST(root->left,low,high)  +  rangeSumBST(root->right, low, high);
+        return root->val + rangeSumBST(root->left,low,high) + rangeSumBST(root->right,low,high);
 
         if(root->val < low)
-        return  rangeSumBST(root->right, low, high);
+        return rangeSumBST(root->right, low, high);
 
-        return  rangeSumBST(root->left,low,high);
+        return rangeSumBST(root->left,low,high);
     }
 };
