@@ -12,10 +12,8 @@
 class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
-        if(root==nullptr)
-        {
-            return 0;
-        }
+        if(root==NULL)
+        return 0;
 
         queue<TreeNode*> que;
         que.push(root);
@@ -23,36 +21,24 @@ public:
         while(!que.empty())
         {
             int size=que.size();
-
-            for(int i=0;i<size;i++)
+            for(int i=0; i<size; i++)
             {
-                TreeNode* current=que.front();
+                TreeNode* curr = que.front();
                 que.pop();
-
-                if(current->left==nullptr && current->right==nullptr)
-                    break;
-
-               
-                    // TreeNode *temp=current->left;
-                    // current->left=current->right;
-                    // current->right=temp;
-              
-
                 
-                if(current->left!=nullptr)
+                if(curr->left!=nullptr)
                 {
-                    que.push(current->left);
+                    que.push(curr->left);
                 }
 
-                if(current->right!=nullptr)
+                if(curr->right!=nullptr)
                 {
-                    que.push(current->right);
+                    que.push(curr->right);
                 }
 
-swap(current->left,current->right);
+                swap(curr->left,curr->right);
             }
         }
-
         return root;
     }
 };
