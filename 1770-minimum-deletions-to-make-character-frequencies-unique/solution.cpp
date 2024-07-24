@@ -6,16 +6,15 @@ public:
         for(char &ch : s)
         {
             freq[ch-'a']++;
-
         }
 
-
-        int result = 0;
-        unordered_set<int> st;
+        int result =0;
+        unordered_set<int>st;
 
         for(int i=0; i<26; i++)
         {
-            while(freq[i] > 0 and st.find(freq[i]) != st.end()) {
+            while(freq[i] > 0 and st.find(freq[i]) != st.end() )
+            {
                 freq[i]--;
                 result++;
             }
