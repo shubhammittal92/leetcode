@@ -1,21 +1,33 @@
 class Solution {
 public:
-    vector<vector<int>> permute(vector<int>& nums) {
-        vector<vector<int>>result;
-        permuteRec(nums,0,result);
-        return result;
-    }
+    vector<vector<int>> result;
+    int n;
+    
+    void solve(int idx, vector<int>& nums) {
 
-    void permuteRec(vector<int>&nums, int begin,vector<vector<int>> &result)
-    {
-        if(begin>=nums.size()){
+        if(idx == n) {
             result.push_back(nums);
             return;
         }
-        for(int i=begin; i<nums.size(); i++){
-            swap(nums[begin], nums[i]);
-            permuteRec(nums,begin +1, result);
-            swap(nums[begin], nums[i]);
+        
+        for(int i = idx; i < n; i++) {
+            swap(nums[i], nums[idx]);
+            
+            solve(idx+1, nums);
+            
+            swap(nums[i], nums[idx]);
         }
+        
+        
+    }
+    
+    vector<vector<int>> permute(vector<int>& nums) {
+        n = nums.size();
+        
+        solve(0, nums);
+        
+        return result;
     }
 };
+
+
