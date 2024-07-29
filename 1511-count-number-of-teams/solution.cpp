@@ -1,31 +1,39 @@
 class Solution {
 public:
-    int numTeams(vector<int>& arr) {
-        int n = arr.size();
-        int result = 0;
-        for(int i = 1 ; i < n-1 ; i++){
-            int leftSmall = 0, leftLarge = 0;
-            int rightSmall = 0, rightLarge = 0;
-            //left part
-            for(int j = 0 ; j < i ; j++){
-                if(arr[j] < arr[i]){
-                    leftSmall++;
-                }
-                if(arr[j] > arr[i]){
-                    leftLarge++;
-                }
-            }
-            //right part
-            for(int j = i+1 ; j < n ; j++){
-                if(arr[j] < arr[i]){
-                    rightSmall++;
-                }
-                if(arr[j] > arr[i]){
-                    rightLarge++;
+    int numTeams(vector<int>& rating) {
+        int n = rating.size();
+
+        int teams = 0;
+
+        for(int j = 1; j < n-1; j++) {
+
+            int countSmallerLeft = 0;
+            int countLargerLeft  = 0;
+            int countSmallerRight = 0;
+            int countLargerRight = 0;
+
+            for(int i = 0; i < j; i++) {
+                if(rating[i] < rating[j]) {
+                    countSmallerLeft++;
+                } else if(rating[i] > rating[j]) {
+                    countLargerLeft++;
                 }
             }
-            result += leftSmall * rightLarge + leftLarge * rightSmall;
+
+            for(int k = j+1; k < n; k++) {
+                if(rating[j] < rating[k]) {
+                    countLargerRight++;
+                } else if(rating[j] > rating[k]) {
+                    countSmallerRight++;
+                }
+            }
+
+            teams += (countLargerLeft * countSmallerRight) + (countSmallerLeft * countLargerRight);
+
+
         }
-        return result;
+
+        return teams;
     }
 };
+
