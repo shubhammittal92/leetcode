@@ -11,29 +11,26 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        ListNode* temp=head;
+        ListNode* temp = head;
         ListNode* newlist = new ListNode();
-        ListNode* temp2=newlist;
+        ListNode* temp2 = newlist;
         map<int,int>m;
         while(temp)
         {
             m[temp->val]++;
-            temp=temp->next;
+            temp = temp->next;
         }
 
-        for(auto i=m.begin(); i!=m.end(); i++)
+        for(auto i=m.begin(); i!= m.end(); i++)
         {
             if(i->second==1)
             {
-                cout<<i->first<<endl;
-                ListNode* node=new ListNode(i->first);
+                ListNode* node = new ListNode(i->first);
                 temp2->next=node;
                 temp2=temp2->next;
             }
-        }      
+        }
 
-return newlist->next;
-
-
+        return newlist->next;
     }
 };
