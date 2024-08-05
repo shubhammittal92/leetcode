@@ -1,20 +1,37 @@
 class Solution {
 public:
-
-int f(int i, int j, vector<vector<int>>& obstacleGrid,vector<vector<int>>&dp)
-{
-    if(i>=0 && j>=0 && obstacleGrid[i][j] == 1)
-    return 0;
-    if(i==0 && j==0) return 1;
-
-    if(i<0 || j<0)  return 0;
-    if(dp[i][j]!=-1) return dp[i][j];
-       return dp[i][j] = f( i-1, j, obstacleGrid,dp) + f( i,j-1, obstacleGrid,dp);
-}
+    int m, n;
+    int t[101][101];
+    
+    int solve(vector<vector<int>>& obstacleGrid, int i, int j) {
+        
+        if(i < 0 || i >= m || j < 0 || j >= n || obstacleGrid[i][j] != 0) {
+            return 0;
+        }
+        
+        if(t[i][j] != -1)
+            return t[i][j];
+        
+        if(i == m-1 && j == n-1)
+            return 1;
+        
+    
+        int right = solve(obstacleGrid, i, j+1);
+        int down  = solve(obstacleGrid, i+1, j);
+        
+  
+        
+        return t[i][j] = right + down;
+        
+    }
+    
     int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {
-        int n=obstacleGrid.size();
-        int m=obstacleGrid[0].size();
-        vector<vector<int>>dp(n,vector<int>(m,-1));
-        return f(n-1,m-1, obstacleGrid,dp);
+        m = obstacleGrid.size();
+        n = obstacleGrid[0].size();
+        
+        memset(t, -1, sizeof(t));
+        
+        return solve(obstacleGrid, 0, 0);
     }
 };
+
