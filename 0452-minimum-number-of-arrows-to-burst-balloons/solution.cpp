@@ -1,32 +1,30 @@
 class Solution {
 public:
-    static bool comp(vector<int> &a, vector<int> &b)
-    {
-        return a[1]<b[1];
-    }
     int findMinArrowShots(vector<vector<int>>& points) {
-        if(points.size()==0)
-            return 0;
+        int n = points.size();
+        sort(begin(points), end(points));
         
-        sort(points.begin(), points.end(), comp);
-
-    for( int i=0; i<points.size(); i++ ) {
-    for( int j=0; j<points[i].size(); j++ ) {
-  cout << points[i][j] << " ";
-    }
-   cout << endl;
-   }
-        
-        int count = 1;
-        int last = points[0][1];
-        
-        for(int i=1; i<points.size(); i++)
+        vector<int> prev = points[0];
+        int count =1;
+        for(int i=1; i<n; i++)
         {
-            if(points[i][0]>last)
+            int currstart = points[i][0];
+            int currend = points[i][1];
+
+            int prevstart = prev[0];
+            int prevend = prev[1];
+
+            if(currstart > prevend)
             {
                 count++;
-                last = points[i][1];
+                prev = points[i];
             }
+            else{
+                prev[0] = max(prevstart, currstart);
+                prev[1] = min(prevend, currend);
+            }
+
         }
         return count;
-    }};
+    }
+};
