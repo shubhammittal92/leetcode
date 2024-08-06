@@ -19,11 +19,12 @@ public:
         {
             m[temp->val]++;
             temp = temp->next;
+
         }
 
-        for(auto i=m.begin(); i!= m.end(); i++)
+        for(auto i=m.begin(); i!=m.end(); i++)
         {
-            if(i->second==1)
+            if(i->second == 1)
             {
                 ListNode* node = new ListNode(i->first);
                 temp2->next=node;
