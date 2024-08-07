@@ -11,49 +11,40 @@
 class Solution {
 public:
 
-int size(ListNode* head){
-    int n=0;
-    while(head !=NULL){
-    n++;
-    head=head->next;
-}
-
-return n;
-}
-
-
-    ListNode* rotateRight(ListNode* head, int k) {
-      
-if(head == NULL)
-return head;
-int n=size(head);
-int loop =k%n;
-loop=n-loop;
-
-if(n==1 || loop == n)
-return head;
-
-int j=0;
-ListNode* temp = head;
-ListNode* firstadd = head;
-
-while(temp !=NULL)
-{
-    j++;
-    if(j == loop){
-       firstadd = temp->next;
-       temp->next = NULL;
-       break;
+   ListNode* findnth(ListNode* temp, int k)
+   {
+    int cnt = 1;
+    while(temp != NULL)
+    {
+        if(cnt == k) return temp;
+        cnt++;
+        temp=temp->next;
     }
-    temp=temp->next;
-}
+    return temp;
+   }
+    ListNode* rotateRight(ListNode* head, int k) {
+        if(head == NULL || k == 0)
+        return head;
+        ListNode* tail = head;
+        int length = 1;
 
-temp = firstadd;
-while(temp->next!=NULL)
-{
-    temp=temp->next;
-}
-temp->next=head;
-return firstadd;
+        while(tail->next != NULL)
+        {
+            tail = tail->next;
+            length += 1;
+        }
+
+        if(k % length == 0) return head;
+
+        k = k % length;
+
+        tail->next = head;
+
+        ListNode* newlastnode = findnth(head, length-k);
+
+        head = newlastnode->next;
+        newlastnode->next = NULL;
+
+        return head;
     }
 };
