@@ -1,4 +1,4 @@
-// https://leetcode.com/problems/surrounded-regions/
+
 
 class Solution {
 public:
@@ -49,14 +49,14 @@ public:
         
         for(int i=0; i<n; i++){
             
-            // left -> top bottom
+            
             int j =0;
             if(board[i][j] == 'O'){
                 dfs(board, i, j, n, m);
             }
             
             j = m-1;
-            // right -> top bootm 
+      
             if(board[i][j] == 'O'){
                 dfs(board, i, j, n, m);
             }
@@ -64,14 +64,14 @@ public:
         
         for(int j=0; j<m; j++){
             
-            // top -> left right
+            
             int i =0;
             if(board[i][j] == 'O'){
                 dfs(board, i, j, n, m);
             }
             
             i = n-1;
-            // bottom -> left right
+            
             if(board[i][j] == 'O'){
                 dfs(board, i, j, n, m);
             }
