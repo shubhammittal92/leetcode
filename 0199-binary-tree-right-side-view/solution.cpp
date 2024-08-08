@@ -17,14 +17,15 @@ public:
         q.push(root);
 
         if(root == NULL)
-             return ans;
+         return ans;
         while(true)
         {
             int size = q.size();
             if(size == 0)
             return ans;
-            int data = 0;
-            while(size>0)
+
+            int data =0;
+            while(size > 0)
             {
                 TreeNode* temp = q.front();
                 q.pop();
@@ -35,9 +36,8 @@ public:
                 if(temp->right != NULL)
                 q.push(temp->right);
                 size--;
-
-
             }
+
             ans.push_back(data);
         }
         return ans;
