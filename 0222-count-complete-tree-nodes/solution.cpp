@@ -16,19 +16,19 @@ public:
         return 0;
 
         int res=0;
-        queue<TreeNode *>q;
+        queue<TreeNode*>q;
         q.push(root);
         while(!q.empty())
         {
             for(int i=0; i<q.size(); i++)
             {
-                ++res;
+                res++;
                 TreeNode *p = q.front();
                 q.pop();
 
-                if(p->left!=NULL)
+                if(p->left != NULL)
                 q.push(p->left);
-                if(p->right!=NULL)
+                if(p->right != NULL)
                 q.push(p->right);
             }
         }
