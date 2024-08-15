@@ -1,32 +1,32 @@
 class Solution {
 public:
 
-bool solution(vector<int>&arr, int sum)
-{
-     int n = arr.size();
-       vector<vector<bool>> dp(n+1, vector<bool>(sum+1, false));
-        
-        for(int itr=0;itr<n;itr++){
-            dp[itr][0] = true;
-        }
-for(int i=1;i<n;i++){
-            for(int j=1;j<=sum;j++){
-if(arr[i-1]<=j)
-dp[i][j]= dp[i-1][j-arr[i-1]] ||dp[i-1][j];
-else
-dp[i][j] = dp[i-1][j];
-            }}
-            return dp[n-1][sum];
+    bool solve(int i, int k, vector<int>&arr, vector<vector<int>> &dp)
+    {
+        if(k ==0)
+        return true;
 
-}
+        if(i == 0)
+        return k == arr[i];
+
+        if(dp[i][k] != -1)
+        return dp[i][k];
+
+        bool nopick = solve(i-1,k,arr,dp);
+        bool pick = false;
+        if(k >= arr[i])
+        pick = solve(i-1, k-arr[i], arr, dp);
+
+        return dp[i][k] = (nopick || pick);
+    }
     bool canPartition(vector<int>& nums) {
-       int n= nums.size();
-        int sum=0;
-        for(int i=0;i<nums.size();i++)
-        sum+=nums[i];
-        if(sum%2 != 0)
+        int k = accumulate(nums.begin(), nums.end(), 0);
+        if(k%2 == 1)
         return false;
-      int target = sum/2;
-      return solution(nums, target);
+
+        int k1 = k/2;
+        vector<vector<int>> dp(nums.size(), vector<int>(k1+1,-1));
+        return solve(nums.size()-1, k1, nums,dp);
+
     }
 };
