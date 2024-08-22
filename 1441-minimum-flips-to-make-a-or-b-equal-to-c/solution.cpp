@@ -11,13 +11,12 @@ public:
                 result++;
             }
             else{
-                result += (a&1) + (b & 1);
+                result += (a&1) + (b&1);
             }
             a >>=1;
             b >>=1;
             c >>=1;
         }
-
         return result;
     }
 };
