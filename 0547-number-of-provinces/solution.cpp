@@ -1,36 +1,40 @@
 class Solution {
 public:
+    int n;
+    void bfs(vector<vector<int>>& adj ,int u, vector<bool>& visited)
+    {
+        queue<int> que;
+        que.push(u);
+        visited[u]=true;
 
-void dfs(int s, int n, vector<vector<int>>& isConnected, vector<bool>&visited){
-    visited[s] = true;
+        while(!que.empty())
+        {
+            int u = que.front();
+            que.pop();
 
-vector<int>adj;
-for(int i=0; i<n; i++){
-    int x=isConnected[s][i];
-    if(x == 1)
-    adj.push_back(i);
-}
-for(auto x: adj)
-{
-    if(!visited[x]){
-        dfs(x,n,isConnected, visited);
-    }
-}
-
-}
-    int findCircleNum(vector<vector<int>>& isConnected) {
-        int n= isConnected.size();
-        vector<bool>visited(n,false);
-        int count =0;
-
-        for(int i=0; i<n; i++){
-            if(!visited[i]){
-                count++;
-                dfs(i,n,isConnected,visited);
+            for(int v=0; v<n; v++)
+            {
+                if(adj[u][v] == 1 and !visited[v])
+                {
+                    visited[v]  = true;
+                    que.push(v);
+                }
             }
         }
+    }
+    int findCircleNum(vector<vector<int>>& isConnected) {
+        n = isConnected.size();
+        vector<bool> visited(n,false);
+        int count=0;
 
+        for(int i=0; i<n; i++)
+        {
+            if(!visited[i])
+            {
+                bfs(isConnected, i, visited);
+                count++;
+            }
+        }
         return count;
-
     }
 };
