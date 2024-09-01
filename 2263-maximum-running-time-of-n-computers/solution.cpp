@@ -4,7 +4,7 @@ public:
     
     bool possible(vector<int>& batteries, ll mid_time, int n) {
         
-        ll target = n*mid_time; //each computer will run mid_time minutes
+        ll target = n*mid_time; 
         
         ll sum = 0;
         
