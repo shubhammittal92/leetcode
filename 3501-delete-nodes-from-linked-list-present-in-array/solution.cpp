@@ -11,28 +11,22 @@
 class Solution {
 public:
     ListNode* modifiedList(vector<int>& nums, ListNode* head) {
-      
-        unordered_set<int> valuesToRemove(nums.begin(), nums.end());
-        
-       
+        unordered_set<int> st(nums.begin(), nums.end());
+
         ListNode dummy(0);
         dummy.next = head;
         ListNode* current = &dummy;
-
-        // Traverse the list and remove nodes with values in the set
-        while (current->next != nullptr) {
-            if (valuesToRemove.count(current->next->val)) {
-                
+        while(current->next != NULL)
+        {
+            if(st.count(current->next->val))
+            {
                 ListNode* temp = current->next;
                 current->next = current->next->next;
                 delete temp;
-            } else {
-               
-                current = current->next;
             }
+            else
+            current = current->next;
         }
-
-     
         return dummy.next;
     }
 };
