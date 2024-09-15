@@ -11,17 +11,16 @@
  */
 class Solution {
 public:
-typedef unsigned long long ll;
+    typedef unsigned long long ll;
     int widthOfBinaryTree(TreeNode* root) {
         if(!root)
         return 0;
-        queue<pair<TreeNode*, ll>> que;
+        queue<pair<TreeNode*, ll>>que;
         que.push({root,0});
         ll maxwidth = 0;
-
         while(!que.empty())
         {
-            int n= que.size();
+            int n = que.size();
             ll f = que.front().second;
             ll l = que.back().second;
             maxwidth = max(maxwidth, l-f+1);
@@ -35,7 +34,8 @@ typedef unsigned long long ll;
                 que.push({curr->left, 2*d+1});
 
                 if(curr->right)
-                que.push({curr->right,2*d+2});
+                que.push({curr->right, 2*d+2});
+
             }
         }
         return maxwidth;
