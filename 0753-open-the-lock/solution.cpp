@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void fill(queue<string>& que, string& curr, unordered_set<string>& dead)
+    void solve(queue<string>& que, string& curr, unordered_set<string>& dead)
     {
         for(int i=0; i<4; i++)
         {
@@ -45,7 +45,7 @@ public:
                 if(curr == target)
                 return level;
 
-                fill(que, curr, dead);
+                solve(que, curr, dead);
             }
             level++;
         }
