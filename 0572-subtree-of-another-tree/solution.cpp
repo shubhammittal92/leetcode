@@ -11,30 +11,26 @@
  */
 class Solution {
 public:
+    bool is_same(TreeNode* s, TreeNode* t)
+    {
+        if(!s || !t)
+        return s==NULL and t==NULL;
 
-bool is_same_tree(TreeNode* root, TreeNode* sub)
-{
-      if (!root && !sub)
-            return true;
-            
-    if(!root || !sub)
-  return NULL;
+        else if(s->val == t->val)
+        return is_same(s->left,t->left) and is_same(s->right, t->right);
 
-    else if(root->val == sub->val)
-    return is_same_tree(root->left,sub->left) && is_same_tree(root->right,sub->right);
-
-    else
-    return false;
-}
-    bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if(!root)
+        else
+        return false;
+    }
+    bool isSubtree(TreeNode* s, TreeNode* t) {
+        if(!s)
         return false;
 
-        else if(is_same_tree(root,subRoot))
+        else if(is_same(s,t))
         return true;
 
         else{
-            return isSubtree(root->left,subRoot) || isSubtree(root->right,subRoot);
+            return isSubtree(s->left,t) || isSubtree(s->right,t);
         }
     }
 };
