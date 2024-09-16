@@ -10,14 +10,13 @@ public:
         return t[i];
 
         int steal = nums[i] + solve(nums, i+2, n);
-
-        int skip = solve(nums,i+1, n);
+        int skip = solve(nums, i+1, n);
 
         return t[i] = max(steal, skip);
     }
     int rob(vector<int>& nums) {
         int n = nums.size();
-        memset(t,-1,sizeof(t));
+        memset(t,-1, sizeof(t));
         return solve(nums,0,n);
     }
 };
