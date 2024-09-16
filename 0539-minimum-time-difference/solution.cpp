@@ -1,18 +1,28 @@
 class Solution {
 public:
     int findMinDifference(vector<string>& timePoints) {
-    vector<int> time;
-    for(auto& x:timePoints) {
-        auto h = ((x[0]-'0')*10 +(x[1]-'0'))*60;
-         auto m = (x[3]-'0')*10+x[4]-'0';
-        time.push_back(h+m);
-    }
-    sort(time.begin(), time.end());
-    int ans = 10000;
-    for(int i=1;i<time.size();i++){
-        ans = min(ans,time[i]-time[i-1]);
-    }
-       ans = min(1440+time[0]-time[time.size()-1],ans);
-    return ans;
+        int n = timePoints.size();
+        vector<int> minutes(n);
+
+        for(int i=0; i<n; i++)
+        {
+            string time = timePoints[i];
+
+            string hoursubstr = time.substr(0,2);
+            string minsubstr = time.substr(3);
+
+            int hourint = stoi(hoursubstr);
+            int minint = stoi(minsubstr);
+
+            minutes[i] = hourint*60 + minint;
+        }
+
+        sort(begin(minutes), end(minutes));
+
+        int result = INT_MAX;
+        for(int i=1; i<n; i++)
+        result = min(result, minutes[i]- minutes[i-1]);
+
+        return min(result, (24*60 - minutes[n-1]) + minutes[0]);
     }
 };
