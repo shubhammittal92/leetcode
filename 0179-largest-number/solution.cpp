@@ -1,22 +1,24 @@
-
-bool compare(string a,string b){
+bool compare(string a, string b)
+{
     return a+b > b+a;
 }
-
 class Solution {
 public:
+
+
     string largestNumber(vector<int>& nums) {
-	
-        vector<string> container;
-		
-        for(int i : nums)  container.push_back(to_string(i));
-        
-        sort(container.begin(),container.end(),compare);
-        
+        vector<string> vec;
+
+        for(int i : nums) vec.push_back(to_string(i));
+
+        sort(vec.begin(), vec.end(), compare);
+
         string result;
-        
-        for(int i=0;i<container.size();i++)  result+=container[i];
-        
-        return result[0]=='0'? "0" : result;
+
+        for(int i=0; i<vec.size(); i++)
+        {
+            result += vec[i];
+        }
+        return result[0] == '0' ? "0" : result;
     }
 };
