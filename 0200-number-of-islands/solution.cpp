@@ -1,33 +1,49 @@
 class Solution {
 public:
-    void dfs(vector<vector<char>>& grid, int i, int j)
+    void f(int i, int j, vector<vector<char>>&grid, vector<vector<int>>&vis)
     {
-        if(i<0 || i==grid.size() || j<0 || j == grid[0].size() || grid[i][j] == '0')
-        return;
+        int n = grid.size();
+        int m = grid[0].size();
+        int dr[4] = {1,-1,0,0};
+        int dc[4] = {0,0,-1,1};
+        queue<pair<int,int>>q;
+        q.push({i,j});
+        vis[i][j]=1;
+        while(!q.empty())
+        {
+            int r = q.front().first;
+            int c = q.front().second;
+            q.pop();
+            for(int i=0; i<4; i++)
+            {
+                int nr = r+dr[i];
+                int nc = c+ dc[i];
 
-        grid[i][j] = '0';
+                if(nr >= 0 and nr <n and nc >=0 and nc < m and grid[nr][nc]=='1' and !vis[nr][nc])
+                {
+                    vis[nr][nc] =1;
+                    q.push({nr,nc});
 
-        dfs(grid,i-1,j);
-        dfs(grid,i,j-1);
-        dfs(grid,i+1,j);
-        dfs(grid,i,j+1);
+                }
+            }
+        }
     }
     int numIslands(vector<vector<char>>& grid) {
-        int c=0;
-        int n=grid.size();
-        int m=grid[0].size();
-
+        int n = grid.size();
+        int m = grid[0].size();
+        vector<vector<int>>vis(n,vector<int>(m,0));
+        int count =0;
         for(int i=0; i<n; i++)
         {
             for(int j=0; j<m; j++)
             {
-                if(grid[i][j] == '1')
+                if(grid[i][j] == '1' and !vis[i][j])
                 {
-                    c++;
-                    dfs(grid,i,j);
+                    f(i,j,grid,vis);
+                    count++;
                 }
             }
         }
-        return c;
+        return count;
     }
 };
