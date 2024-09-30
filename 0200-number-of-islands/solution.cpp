@@ -1,6 +1,7 @@
 class Solution {
 public:
-    void f(int i, int j, vector<vector<char>>&grid, vector<vector<int>>&vis)
+    
+    void solve(int i, int j, vector<vector<char>>&grid, vector<vector<int>>&vis)
     {
         int n = grid.size();
         int m = grid[0].size();
@@ -16,14 +17,13 @@ public:
             q.pop();
             for(int i=0; i<4; i++)
             {
-                int nr = r+dr[i];
-                int nc = c+ dc[i];
+                int nr = r + dr[i];
+                int nc = c + dc[i];
 
-                if(nr >= 0 and nr <n and nc >=0 and nc < m and grid[nr][nc]=='1' and !vis[nr][nc])
+                if(nr >= 0 and nr < n and nc >=0 and nc < m and grid[nr][nc] == '1' and !vis[nr][nc])
                 {
-                    vis[nr][nc] =1;
+                    vis[nr][nc] = 1;
                     q.push({nr,nc});
-
                 }
             }
         }
@@ -39,7 +39,7 @@ public:
             {
                 if(grid[i][j] == '1' and !vis[i][j])
                 {
-                    f(i,j,grid,vis);
+                    solve(i,j,grid,vis);
                     count++;
                 }
             }
