@@ -1,8 +1,9 @@
 class Solution {
 public:
+    
     int solve(int m, int n, vector<vector<int>> &grid, vector<vector<int>> &dp)
     {
-        if(m ==0 and n== 0)
+        if(m == 0 and n==0)
         return grid[0][0];
 
         if(dp[m][n] != -1)
@@ -10,11 +11,12 @@ public:
             return dp[m][n];
         }
 
+
         int up = INT_MAX;
         int left = INT_MAX;
 
         if(m>=1)
-        up= grid[m][n] + solve(m-1,n,grid,dp);
+        up = grid[m][n]  + solve(m-1,n,grid,dp);
 
         if(n>=1)
         left = grid[m][n] + solve(m,n-1,grid,dp);
@@ -24,7 +26,7 @@ public:
     int minPathSum(vector<vector<int>>& grid) {
         int m = grid.size();
         int n = grid[0].size();
-        vector<vector<int>> dp(m,vector<int>(n,-1));
+        vector<vector<int>> dp(m, vector<int>(n,-1));
 
         return solve(m-1,n-1,grid,dp);
     }
