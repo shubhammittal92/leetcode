@@ -1,34 +1,32 @@
 class MyStack {
 public:
-    queue<int> que;
+  queue<int>q;
     MyStack() {
-        
+      
     }
-
-
     
     void push(int x) {
-        que.push(x);
-        for(int i=0; i<que.size()-1; i++)
-
+        int s  = q.size();
+        q.push(x);
+        for(int i=0; i<s; i++)
         {
-             que.push(que.front());
-            que.pop();
+            q.push(q.front());
+            q.pop();
         }
     }
     
     int pop() {
-        int x  = que.front();
-        que.pop();
+        int x = q.front();
+        q.pop();
         return x;
     }
     
     int top() {
-        return que.front();
+        return q.front();
     }
     
     bool empty() {
-        return que.empty();
+        return q.empty();
     }
 };
 
