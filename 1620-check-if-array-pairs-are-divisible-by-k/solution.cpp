@@ -1,10 +1,24 @@
 class Solution {
 public:
     bool canArrange(vector<int>& arr, int k) {
-        map<int,int>m;
-        for(auto a:arr) m[(a%k+k)%k]++;
-        if(m[0]%2==1) return false;
-        for(int i=1; i<k; i++)if(m[i]!=m[k-i])return false;
+        vector<int>mp(k,0);
+
+        for(int &num : arr)
+        {
+            int rem = (num%k + k) %k;
+            mp[rem]++;
+        }
+
+        if(mp[0]%2 !=0)
+        return false;
+
+        for(int rem = 1; rem <=k/2; rem++)
+        {
+            int counterhalf = k - rem;
+            if(mp[counterhalf] != mp[rem])
+            return false;
+        }
         return true;
+
     }
 };
