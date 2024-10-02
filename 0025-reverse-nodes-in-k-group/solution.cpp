@@ -10,51 +10,58 @@
  */
 class Solution {
 public:
-ListNode* getk(ListNode* temp, int k)
-{
-    k-=1;
-    while(temp!=NULL and k > 0)
+    ListNode* getk(ListNode* temp, int k)
     {
         k--;
-        temp = temp->next;
-    }
-    return temp;
-}
-ListNode* reverselink(ListNode* node)
-    {
-        ListNode* head = NULL;
-        if (node == NULL)
-            return NULL;
-        if (node->next == NULL) {
-            head = node;
-            return node;
+        while(temp != NULL and k>0)
+        {
+            k--;
+            temp = temp->next;
         }
-        ListNode* node1 = reverselink(node->next);
-        node1->next = node;
-        node->next = NULL;
-        return node;
+        return temp;
     }
- 
+
+    ListNode* reverselink(ListNode* head)
+    {
+        ListNode* curr = head;
+        ListNode* prev = NULL;
+
+        while(curr != NULL)
+        {
+            ListNode* temp = curr->next;
+            curr->next=prev;
+           prev= curr;
+           curr = temp;
+        }
+        return prev;
+    }
     ListNode* reverseKGroup(ListNode* head, int k) {
         ListNode* temp = head;
         ListNode* prevlast = NULL;
         while(temp != NULL)
         {
-            ListNode* kthnode = getk(temp,k);
-            if(kthnode ==  NULL)
-            if(prevlast){ prevlast->next = temp;
-            break;
-        }
-        ListNode* nextnode = kthnode->next;
-        kthnode->next =NULL;
-        reverselink(temp);
-        if(temp == head)
-         head = kthnode;
-         else{
-             prevlast->next = kthnode;
-         }
-           prevlast = temp;
-           temp = nextnode;
+            ListNode* kthnode = getk(temp, k);
+            if(kthnode == NULL)
+            {
+                if(prevlast)
+                {
+                    prevlast->next = temp;
+                    break;
+                }
+            }
+            ListNode* nextnode = kthnode->next;
+            kthnode->next =NULL;
+            reverselink(temp);
+
+            if(temp == head)
+            head = kthnode;
+            else
+            {
+                prevlast->next = kthnode;
+            }
+
+            prevlast = temp;
+            temp = nextnode;
         }
         return head;
     }
