@@ -11,21 +11,23 @@
  */
 class Solution {
 public:
-TreeNode *first;
-TreeNode *mid;
-TreeNode *prev;
-TreeNode *last;
+    TreeNode* first;
+    TreeNode* mid;
+    TreeNode* prev;
+    TreeNode* last;
     void inorder(TreeNode* root)
     {
         if(!root)
         return;
+
         inorder(root->left);
-        if(prev != NULL and prev->val > root->val)
+
+        if(prev != NULL  and prev->val > root->val)
         {
             if(!first)
             {
                 first = prev;
-                mid=root;
+                mid = root;
             }
             else
             last=root;
@@ -35,9 +37,9 @@ TreeNode *last;
     }
     void recoverTree(TreeNode* root) {
         first=mid=last=NULL;
-        prev = new TreeNode(INT_MIN);
+        prev= new TreeNode(INT_MIN);
         inorder(root);
-        if(first and last) swap(first->val, last->val);
+        if(first and last) swap(first->val,last->val);
         else if(first and mid) swap(first->val, mid->val);
     }
 };
