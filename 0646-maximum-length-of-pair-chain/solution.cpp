@@ -1,24 +1,32 @@
 class Solution {
 public:
-    int findLongestChain(vector<vector<int>>& nums) {
-        int n=nums.size();
-        sort(begin(nums), end(nums));
+    int n;
+    int t[1001][1001];
+    
+    int lis(vector<vector<int>>& num, int prev_idx, int curr_idx)
+    {
+        if(curr_idx == n)
+        return 0;
+        
 
-        vector<int> t(n,1);
+        if(prev_idx != -1 and t[prev_idx][curr_idx] != -1)
+        return t[prev_idx][curr_idx];
 
-        int maxl = 1;
+        int taken =0;
+        if(prev_idx == -1 || num[curr_idx][0] > num[prev_idx][1])
+        taken =  1 + lis(num, curr_idx, curr_idx+1);
 
-        for(int i=0; i<n; i++)
-        {
-            for(int j=0; j<i; j++)
-            {
-                if(nums[j][1] < nums[i][0])
-                {
-                    t[i] = max(t[i], t[j]+1);
-                    maxl = max(maxl, t[i]);
-                }
-            }
-        }
-        return maxl;
+        int not_taken = lis(num, prev_idx, curr_idx+1);
+
+        if(prev_idx != -1)
+        t[prev_idx][curr_idx] = max(taken, not_taken);
+
+        return max(taken , not_taken);
+    }
+    int findLongestChain(vector<vector<int>>& pairs) {
+        memset(t,-1,sizeof(t));
+        n=pairs.size();
+        sort(begin(pairs), end(pairs));
+        return lis(pairs,-1,0);
     }
 };
