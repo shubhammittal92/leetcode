@@ -11,21 +11,32 @@
  */
 class Solution {
 public:
-vector<vector<int>> ans;
-void dfs(TreeNode* node, vector<int> &path, int remaing)
-{
-    if(!node) return;
+    vector<vector<int>> result;
 
-    path.push_back(node->val);
-    if(!node->left and !node->right and remaing == node->val) ans.push_back(path);
-    dfs(node->left, path, remaing-node->val);
-    dfs(node->right, path, remaing-node->val);
-    path.pop_back();
-}
+    void fill(TreeNode* root, int sum, vector<int> temp, int& targetsum)
+    {
+        if(!root)
+        return;
 
+        sum += root->val;
+        temp.push_back(root->val);
+
+        if(root->left == NULL and root->right == NULL)
+        {
+            if(sum == targetsum)
+            {
+                result.push_back(temp);
+            }
+            return;
+        }
+        fill(root->left, sum, temp, targetsum);
+        fill(root->right, sum, temp, targetsum);
+
+    }
     vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
-        vector<int> path;
-        dfs(root, path, targetSum);
-        return ans;
+        int sum=0;
+        vector<int> temp;
+        fill(root, sum, temp,targetSum);
+        return result;
     }
 };
