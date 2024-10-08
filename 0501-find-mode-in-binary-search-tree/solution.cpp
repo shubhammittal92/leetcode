@@ -11,18 +11,20 @@
  */
 class Solution {
 public:
-unordered_map<int,int> mp;
-void dfs(TreeNode* root)
-{
+   unordered_map<int,int>mp;
+
+   void dfs(TreeNode* root)
+   {
     if(!root)
     return;
 
     dfs(root->left);
     mp[root->val]++;
     dfs(root->right);
-}
+   }
     vector<int> findMode(TreeNode* root) {
         dfs(root);
+
         vector<int> result;
         int maxfreq=0;
 
@@ -31,15 +33,12 @@ void dfs(TreeNode* root)
             if(it.second > maxfreq)
             {
                 maxfreq = it.second;
-                result= {};
+                result = {};
                 result.push_back(it.first);
             }
-
-            else if(it.second == maxfreq)
-            {
+                else if(it.second == maxfreq)
                 result.push_back(it.first);
             }
-        }
         return result;
     }
 };
