@@ -1,29 +1,28 @@
 class Solution {
 public:
     int equalPairs(vector<vector<int>>& grid) {
-        map<vector<int>,int>m;
         int n = grid.size();
-        for(int i=0; i<n; i++)
-        {
-            vector<int>temp;
-            for(int j=0; j<n; j++)
-            temp.push_back(grid[i][j]);
 
-            m[temp]++;
-        }
+        int count=0;
 
-        int cnt=0;
-        for(int j=0; j<n; j++)
+        for(int r=0; r<n; r++)
         {
-            vector<int>temp;
-            for(int i=0; i<n; i++)
+            for(int c=0; c<n; c++)
             {
-                temp.push_back(grid[i][j]);
-            }
-            if(m.find(temp) != m.end())
-            cnt += m[temp];
-        }
-        return cnt;
+                int is_equal = true;
 
+                for(int i=0; i<n; i++)
+                {
+                    if(grid[r][i] != grid[i][c])
+                    {
+                        is_equal = false;
+                        break;
+                    }
+                }
+
+                count += is_equal;
+            }
+        }
+        return count;
     }
 };
