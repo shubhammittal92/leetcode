@@ -1,47 +1,43 @@
 class Solution {
 public:
-
-bool dfsrec(int s,vector<bool>&visited, vector<bool>&currvisited, vector<int>adj[] ){
-    visited[s] = true;
-    currvisited[s] = true;
-
-    vector<int>data = adj[s];
-    for(auto x: data){
-        if(!visited[x]){
-            if(dfsrec(x, visited, currvisited, adj)){
-                return true;
-            }
-        }
-        else if(visited[x] && currvisited[x]){
-            return true;
-        }
-    }
-    currvisited[s] = false;
-    return false;
-    
-}
-
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        int n= numCourses;
-        vector<bool>visited(n,false), currvisited(n,false);
-
-        vector<int>adj[n];
-        for(auto x: prerequisites){
-            vector<int>data=x;
-            int a= data[0];
-            int b= data[1];
-            adj[a].push_back(b);
-        }
-
-        for(int i=0; i<n; i++)
+        vector<int> adj[numCourses];
+        for(auto& pre : prerequisites)
         {
-            if(!visited[i])
+            adj[pre[1]].push_back(pre[0]);
+        }
+        vector<int>indegree(numCourses,0);
+        for(int i=0; i <numCourses; i++)
+        {
+            for(auto it : adj[i])
             {
-                if(dfsrec(i, visited, currvisited, adj)){
-                    return false;
-                }
+                indegree[it]++;
             }
         }
-        return true;
+
+        queue<int> q;
+        for(int i=0; i<numCourses; i++)
+        {
+            if(indegree[i] == 0)
+            {
+                q.push(i);
+            }
+        }
+
+        vector<int> topo;
+        while(!q.empty())
+        {
+            int node = q.front();
+            q.pop();
+            topo.push_back(node);
+
+            for(auto it : adj[node])
+            {
+                indegree[it]--;
+                if(indegree[it] == 0)
+                q.push(it);
+            }
+        }
+        return topo.size() == numCourses;
     }
 };
