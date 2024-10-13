@@ -1,30 +1,50 @@
 class Solution {
 public:
+    int m, n;
+    vector<vector<int>> directions{{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
+    int DFS(vector<vector<int>>& grid, int i, int j) {
 
-int recursion(int i, int j,vector<vector<int>>&grid ){
-    if(i<0 || j<0 || i==grid.size() || j==grid[0].size() || grid[i][j] ==0 )
-   return 0;
-   int curr = grid[i][j];
-   grid[i][j]=0;
-   int ans=curr;
-   int ans1=0;
-   ans1=max(ans1,recursion(i-1,j,grid));
-   ans1=max(ans1,recursion(i+1,j,grid));
-   ans1= max(ans1, recursion(i,j+1,grid));
-   ans1=max(ans1,recursion(i,j-1,grid));
-   ans+=ans1;
-   grid[i][j]=curr;
-   return ans;
-}
+        if(i >= m || i < 0 || j >= n || j < 0 || grid[i][j] == 0) {
+            return 0; //Zero gold
+        }
+
+        int originalGoldValue = grid[i][j];
+        grid[i][j] = 0;
+
+        int maxGold = 0;
+
+        //up, down, left, right
+        for(vector<int>& dir : directions) {
+            int new_i = i + dir[0];
+            int new_j = j + dir[1];
+
+            maxGold = max(maxGold, DFS(grid, new_i, new_j));
+        }
+
+
+        grid[i][j] = originalGoldValue;
+        return originalGoldValue + maxGold;
+
+
+    }
+
     int getMaximumGold(vector<vector<int>>& grid) {
-        int ans=0;
-        for(int i=0; i<grid.size(); i++){
-            for(int j=0; j<grid[0].size(); j++){
-                if(grid[i][j]!=0)
-                ans= max(ans,recursion(i,j,grid));
+        m = grid.size();
+        n = grid[0].size();
+
+        int maxGold = 0;
+
+        for(int i = 0; i < m; i++) {
+            for(int j = 0; j < n; j++) {
+
+                if(grid[i][j] != 0) {
+                    //It has gold
+                    maxGold = max(maxGold, DFS(grid, i, j));
+                }
 
             }
         }
-       return ans;  
+
+        return maxGold;
     }
 };
