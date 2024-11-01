@@ -1,6 +1,6 @@
 class Solution {
 public:
-
+    
     double possible(vector<int>& dist, int speed)
     {
         double time = 0.0;
@@ -16,20 +16,24 @@ public:
         return time;
     }
     int minSpeedOnTime(vector<int>& dist, double hour) {
-        int l=1;
-        int r=1e7;
-        int mini=-1;
+        int l = 1;
+        int r = 1e7;
+
+        int minspeed = -1;
+
         while(l<=r)
         {
             int mid = l + (r-l)/2;
             if(possible(dist,mid) <= hour)
             {
-                mini = mid;
-                r=mid-1;
+                minspeed = mid;
+                r = mid-1;
             }
             else
-            l=mid+1;
+            {
+                l = mid+1;
+            }
         }
-        return mini;
+        return minspeed;
     }
 };
