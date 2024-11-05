@@ -12,67 +12,33 @@
 class Solution {
 public:
     vector<int> largestValues(TreeNode* root) {
-        // vector<int> ans;
-        // queue<TreeNode*>q;
-        // q.push(root);
-        
-        // if(root == NULL)
-        //     return ans;
-        // while(1){
-        //     int size = q.size();
-        //     if(size==0)
-        //         return ans;
-        //     vector<int>data;
-        //     while(size>0){
-        //         int max=0;
-        //         TreeNode* temp = q.front();
-        //         q.pop();
-                
-        //         data.push_back(temp->val);
-        //         if(temp->left!=NULL)
-        //             q.push(temp->left);
-        //         if(temp->right!=NULL)
-        //             q.push(temp->right);
-        //         size--;
-                   
-        //     }
-        //     int res = *max_element(data.begin(),data.end());
-           
-        //     ans.push_back(res);
-        // }
-        // return ans;
+        if(!root)
+        return {};
 
+        queue<TreeNode*> que;
+        que.push(root);
 
+        vector<int> result;
 
-        vector<int> ans;
-        queue<TreeNode*>q;
-        q.push(root);
+        while(!que.empty())
+        {
+            int n = que.size();
+            int maxi = INT_MIN;
+            while(n--)
+            {
+                TreeNode* node = que.front();
+                que.pop();
 
-        if(root == NULL)
-         return ans;
+                maxi = max(maxi, node->val);
 
-         while(1)
-         {
-             int size = q.size();
-             if(size==0)
-             return ans;
-             vector<int>data;
-             while(size>0)
-             {
-                 int max=0;
-                 TreeNode* temp = q.front();
-                 q.pop();
-                 data.push_back(temp->val);
-                 if(temp->left!=NULL)
-                 q.push(temp->left);
-                 if(temp->right!=NULL)
-                 q.push(temp->right);
-                 size--;
-             }
-             int res = *max_element(data.begin(),data.end());
-             ans.push_back(res);
-         }
-         
-return ans;
+                if(node->left)
+                que.push(node->left);
+
+                if(node->right)
+                que.push(node->right);
+            }
+            result.push_back(maxi);
+        }
+        return result;
     }
 };
