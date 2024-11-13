@@ -10,10 +10,13 @@
  */
 class Solution {
 public:
+
+
     ListNode* getk(ListNode* temp, int k)
     {
         k--;
-        while(temp != NULL and k>0)
+
+        while(temp != NULL and k > 0)
         {
             k--;
             temp = temp->next;
@@ -26,12 +29,13 @@ public:
         ListNode* curr = head;
         ListNode* prev = NULL;
 
+
         while(curr != NULL)
         {
-            ListNode* temp = curr->next;
-            curr->next=prev;
-           prev= curr;
-           curr = temp;
+            ListNode* temp  = curr->next;
+            curr->next = prev;
+            prev= curr;
+            curr= temp;
         }
         return prev;
     }
@@ -45,24 +49,25 @@ public:
             {
                 if(prevlast)
                 {
-                    prevlast->next = temp;
+                    prevlast->next  = temp;
                     break;
                 }
             }
+
             ListNode* nextnode = kthnode->next;
-            kthnode->next =NULL;
+            kthnode->next = NULL;
             reverselink(temp);
 
             if(temp == head)
             head = kthnode;
-            else
-            {
+            else{
                 prevlast->next = kthnode;
             }
 
             prevlast = temp;
             temp = nextnode;
         }
+
         return head;
     }
 };
