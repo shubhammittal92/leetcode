@@ -19,21 +19,25 @@ ListNode* reverselinkedlist(ListNode* head)
     {
         ListNode* temp = curr->next;
         curr->next = prev;
-        prev = curr;
-        curr=temp;
+        prev= curr;
+        curr  = temp;
     }
     return prev;
 }
     bool isPalindrome(ListNode* head) {
-        if(head == NULL || head->next == NULL ) return true;
+        if(head == NULL || head->next == NULL)
+        return true;
+
         ListNode* slow = head;
         ListNode* fast = head;
 
-        while(fast->next != NULL and fast->next->next!= NULL)
+        while(fast->next !=NULL and fast->next->next != NULL)
+
         {
             slow = slow->next;
             fast = fast->next->next;
         }
+
         ListNode* newhead = reverselinkedlist(slow->next);
         ListNode* first = head;
         ListNode* second = newhead;
@@ -47,7 +51,8 @@ ListNode* reverselinkedlist(ListNode* head)
             first = first->next;
             second = second->next;
         }
-      reverselinkedlist(newhead);
-      return true;
+
+        reverselinkedlist(newhead);
+        return true;
     }
 };
