@@ -16,13 +16,15 @@ public:
 
         ListNode* odd = head;
         ListNode* even = head->next;
+
         ListNode* evenstart = head->next;
 
         while(even != NULL and even->next != NULL)
         {
             odd->next = even->next;
             even->next = even->next->next;
-            odd =  odd->next;
+
+            odd = odd->next;
             even = even->next;
         }
         odd->next = evenstart;
