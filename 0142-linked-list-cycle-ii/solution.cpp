@@ -10,8 +10,8 @@ class Solution {
 public:
     ListNode *detectCycle(ListNode *head) {
         if(!head || !(head->next))
-                 return NULL;
-        
+        return NULL;
+
         ListNode* slow = head;
         ListNode* fast = head;
 
@@ -29,8 +29,9 @@ public:
         while(entry != slow)
         {
             entry = entry->next;
-            slow=slow->next;
+            slow = slow->next;
         }
+
         return entry;
     }
 };
