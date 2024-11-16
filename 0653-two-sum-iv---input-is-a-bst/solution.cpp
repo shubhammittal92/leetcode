@@ -11,8 +11,7 @@
  */
 class Solution {
 public:
-
-    vector<int>ans;
+ vector<int>ans;
     void inorder(TreeNode*root)
     {
          if(root == NULL)
@@ -25,15 +24,15 @@ public:
     }
     bool findTarget(TreeNode* root, int k) {
         inorder(root);
-        int l=0, r = ans.size()-1;
-        while(l<r)
-        {
-            if(ans[l]+ ans[r] == k)
-                    return true;
 
+        int l=0, r = ans.size()-1;
+
+        while(l < r)
+        {
             if(ans[l] + ans[r] == k)
             return true;
-            if(ans[l] + ans[r] < k)
+
+            if(ans[l] + ans [r] < k)
             l++;
             else
             r--;
