@@ -3,6 +3,7 @@ public:
     int minBitFlips(int start, int goal) {
         int a = (start ^ goal);
         int count =0;
+
         while(a)
         {
             if(a&1)
@@ -10,7 +11,7 @@ public:
 
             a=a>>1;
         }
-        return count;
 
+        return count;
     }
 };
