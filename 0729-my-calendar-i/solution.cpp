@@ -1,23 +1,24 @@
 class MyCalendar {
 public:
-set<pair<int,int>> st;
+map<int,int>mp;
     MyCalendar() {
         
     }
     
     bool book(int start, int end) {
-        auto it = st.lower_bound({start, end});
-
-        if(it != st.end() and  it->first < end)
-        return false;
-
-        if(it != st.begin())
+        mp[start]++;
+        mp[end]--;
+        int sum=0;
+        for(auto &it: mp)
         {
-            auto previt = prev(it);
-            if(start < previt->second)
-            return false;
+            sum += it.second;
+            if(sum>1)
+            {
+                mp[start]--;
+                mp[end]++;
+                return false;
+            }
         }
-        st.insert({start,end});
         return true;
     }
 };
@@ -25,5 +26,5 @@ set<pair<int,int>> st;
 /**
  * Your MyCalendar object will be instantiated and called as such:
  * MyCalendar* obj = new MyCalendar();
- * bool param_1 = obj->book(start,end);
+ * bool param_1 = obj->book(startTime,endTime);
  */
