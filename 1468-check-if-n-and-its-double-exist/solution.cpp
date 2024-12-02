@@ -1,14 +1,39 @@
 class Solution {
 public:
-    bool checkIfExist(vector<int>& arr) {
-        for(int i=0; i<arr.size(); i++)
+
+    int binarysearch(vector<int>& arr, int target)
+    {
+        int l=0;
+        int r = arr.size()-1;
+
+        int mid;
+
+        while(l <= r)
         {
-            for(int j=0; j<arr.size(); j++)
-            {
-                if(i!=j and arr[i] == 2 * arr[j])
-                    return true;
-            }
+            mid = (l+r)/2;
+
+            if(arr[mid] == target)
+            return mid;
+
+            else if(arr[mid] > target)
+            r = mid-1;
+            else
+            l = mid+1;
         }
-        return false;
+        return -1;
+    }
+    bool checkIfExist(vector<int>& arr) {
+        int n = arr.size();
+        sort(begin(arr), end(arr));
+
+        for(int i=0; i<n; i++)
+        {
+            int j = binarysearch(arr, 2*arr[i]);
+
+            if( j != -1 and j!=i)
+            return true;
+        }
+            return false;
+        
     }
 };
