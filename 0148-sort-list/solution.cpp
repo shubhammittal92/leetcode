@@ -10,38 +10,33 @@
  */
 class Solution {
 public:
-ListNode* merge2(ListNode* l1, ListNode* l2)
-{
-    ListNode* dummy = new ListNode(-1);
-    ListNode* temp  = dummy;
-    while(l1!=NULL and l2!=NULL)
-    {
-        if(l1->val < l2->val)
-        {
-            temp->next = l1;
-            temp = temp->next;
-            l1=l1->next;
+
+ListNode* merge(ListNode* l1, ListNode* l2) {
+        if(!l1)
+            return l2;
+        if(!l2)
+            return l1;
+        ListNode* result;
+        if(l1->val < l2->val) {
+            result = l1;
+            result->next = merge(result->next, l2);
+        } else {
+            result = l2;
+            result->next = merge(l1, result->next);
         }
-        else{
-            temp->next = l2;
-            temp = temp->next;
-            l2 = l2->next;
-        }
+        return result;
     }
-    if(l1!=NULL) temp->next=l1;
-    if(l2!= NULL) temp->next=l2;
-    return dummy->next;
-}
+  
     ListNode* findmid(ListNode* head)
     {
         ListNode* slow = head;
         ListNode* fast = head->next;
+
         ListNode* temp = NULL;
         while(fast != NULL and fast->next != NULL)
         {
             slow = slow->next;
             fast = fast->next->next;
-
         }
         return slow;
     }
@@ -50,12 +45,15 @@ ListNode* merge2(ListNode* l1, ListNode* l2)
         return head;
 
         ListNode* mid = findmid(head);
-        ListNode* lefthead =  head;
+        ListNode* lefthead = head;
         ListNode* righthead = mid->next;
         mid->next = NULL;
+
         lefthead = sortList(lefthead);
         righthead = sortList(righthead);
 
-        return merge2(lefthead, righthead);       
+        return merge(lefthead, righthead);
+
+
     }
 };
