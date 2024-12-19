@@ -1,15 +1,32 @@
 class Solution {
 public:
     bool isValid(string s) {
-        stack<char>gg;
-        for(auto ch: s){
-            if(ch== '(' ||ch== '[' ||ch== '{' ){
-                gg.push(ch);
+        stack<char> st;
+        
+        for(char ch:s) {
+            if(st.empty() || ch == '(' || ch == '{' || ch == '[') {
+                st.push(ch);
+                continue;
             }
-            else{
-                if (gg.empty() ||(ch == ')' && gg.top() != '(') ||  (ch == '}' && gg.top() != '{') ||(ch == ']' && gg.top() != '[')) {
-                    return false; }
-                gg.pop();  }
+            
+            if(ch == ')') {
+                if(st.top() == '(')
+                    st.pop();
+                else
+                    return false;
+            } else if(ch == '}') {
+                if(st.top() == '{')
+                    st.pop();
+                else
+                    return false;
+            } else if(ch == ']') {
+                if(st.top() == '[')
+                    st.pop();
+                else
+                    return false;
+            }
         }
-        return gg.empty();}
+        
+        return st.empty();
+    }
 };
