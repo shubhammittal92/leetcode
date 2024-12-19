@@ -1,6 +1,7 @@
 class Solution {
 public:
- string gernerate(string &s) {
+    
+    string generate(string &s) {
         int count[26] = {0};
         
         for(char &ch : s) {
@@ -18,19 +19,23 @@ public:
         
         return new_s;
     }
+    
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
         unordered_map<string, vector<string>> mp;
-        for(string &s : strs)
-        {
-            string nw= gernerate(s);
-            mp[nw].push_back(s);
+        
+        for(string &s : strs) {
+            string new_s = generate(s);
+            
+            mp[new_s].push_back(s);
         }
-
+        
         vector<vector<string>> result;
         for(auto &it : mp) {
             result.push_back((it.second));
         }
         
         return result;
+        
     }
 };
+
