@@ -1,19 +1,20 @@
 class Solution {
 public:
     int maxChunksToSorted(vector<int>& arr) {
-        stack<int> st;
-        for (int num : arr) {
-            if(! st.empty() && num < st.top()){
-                int top = st.top();
-                while (!st.empty() && num < st.top()) {
-                    st.pop();
-                }
-                st.push(top);
-            }
-            else{
-                st.push(num);
+        int n = arr.size();
+        int cumSum    = 0;
+        int normalSum = 0;
+
+        int chunksCount = 0;
+        for(int i = 0; i < n; i++) {
+            cumSum += arr[i];
+            normalSum += i;
+
+            if(cumSum == normalSum) {
+                chunksCount++;
             }
         }
-        return st.size();
+
+        return chunksCount;
     }
 };
