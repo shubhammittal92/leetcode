@@ -1,12 +1,11 @@
 class Solution {
 public:
-
-    bool solve(int i, int k, vector<int>&arr, vector<vector<int>> &dp)
+    bool solve(int i, int k, vector<int>& arr, vector<vector<int>> &dp)
     {
-        if(k ==0)
+        if(k == 0)
         return true;
 
-        if(i == 0)
+        if( i == 0)
         return k == arr[i];
 
         if(dp[i][k] != -1)
@@ -15,18 +14,17 @@ public:
         bool nopick = solve(i-1,k,arr,dp);
         bool pick = false;
         if(k >= arr[i])
-        pick = solve(i-1, k-arr[i], arr, dp);
+        pick = solve(i-1, k-arr[i],arr,dp);
 
         return dp[i][k] = (nopick || pick);
     }
     bool canPartition(vector<int>& nums) {
-        int k = accumulate(nums.begin(), nums.end(), 0);
+        int k = accumulate(nums.begin(), nums.end(),0);
         if(k%2 == 1)
         return false;
 
         int k1 = k/2;
         vector<vector<int>> dp(nums.size(), vector<int>(k1+1,-1));
-        return solve(nums.size()-1, k1, nums,dp);
-
+        return solve(nums.size()-1, k1, nums, dp);
     }
 };
