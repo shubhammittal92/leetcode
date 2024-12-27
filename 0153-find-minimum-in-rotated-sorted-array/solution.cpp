@@ -1,21 +1,21 @@
 class Solution {
 public:
-    int findPivot(vector<int>& nums) {
-        int mid;
-        int l = 0, r = nums.size()-1;
-        while(l < r) {
-            mid = l + (r-l)/2;
-          
-            if(nums[mid] > nums[r]) { //something wrong on right side. Possibly my answer lies in right side.
-                l = mid+1;            //move right (Discarding mid, because it's greater than nums[r], so it can't be the minimum element)
-            } else {
-                r = mid;
+    int findMin(vector<int>& nums) {
+        int n = nums.size(), low=0, high = n-1, ans = INT_MAX;
+        while(low <= high)
+        {
+            int mid = (low+high)/2;
+            if(nums[low] <= nums[mid])
+            {
+                ans = min(ans , nums[low]);
+                low = mid+1;
+            }
+            else
+            {
+                ans = min(ans  , nums[mid]);
+                high = mid-1;
             }
         }
-        return nums[l];
-    }
-    
-    int findMin(vector<int>& nums) {
-        return findPivot(nums);
+        return ans;
     }
 };
