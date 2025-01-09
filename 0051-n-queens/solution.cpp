@@ -1,51 +1,52 @@
 class Solution {
 public:
-bool issafe(int row, int col, vector<string> board, int n){
-    int duprow = row;
-    int dupcol = col;
-
-    while(row>= 0 && col>=0){
-        if(board[row][col] == 'Q') return false;
-        row--;
-        col--;
-    }
-
-    col = dupcol;
-    row = duprow;
-    while(col>=0){
-        if(board[row][col] == 'Q') return false;
-        col--;
-    }
-    row = duprow;
-    col = dupcol;
-    while(row<n && col>=0){
-        if(board[row][col] == 'Q') return false;
-        row++;
-        col--;
-    }
-    return true;
-}
-void solve(int col,vector<string> &board,vector<vector<string>>&ans, int n ){
-    if(col == n){
-    ans.push_back(board);
-    return;}
-for(int row =0; row<n; row++){
-   if(issafe(row,col,board,n)){
-       board[row][col]='Q';
-       solve(col+1,board,ans,n);
-       board[row][col]= '.';
-   }
-}
-}
-    vector<vector<string>> solveNQueens(int n) {
-        vector<vector<string>>ans;
-
-        vector<string> board(n);
-        string s(n,'.');
-        for(int i=0; i<n; i++){
-            board[i] = s;
+    vector<vector<string>> result;
+    bool isvalid(vector<string>& board, int row, int col)
+    {
+        for(int i=row; i>=0; i--)
+        {
+            if(board[i][col] == 'Q')
+            return false;
         }
-        solve(0,board,ans,n);
-        return ans; 
+
+        for(int i=row, j=col; i>=0 and j>=0; i--,j--)
+        {
+            if(board[i][j] == 'Q')
+            return false;
+        }
+
+        for(int i=row, j=col; i>=0 and j< board.size(); i--, j++)
+        {
+            if(board[i][j] == 'Q')
+            return false;
+        }
+
+        return true;
+    }
+    void solve(vector<string>& board, int row)
+    {
+        if(row == board.size()){
+        result.push_back(board);
+        return;
+        }
+
+        for(int i=0; i<board.size(); i++)
+        {
+            if(isvalid(board,row,i)){
+            board[row][i] = 'Q';
+            solve(board, row+1);
+            board[row][i] = '.';
+            }
+        }
+    }
+    vector<vector<string>> solveNQueens(int n) {
+        if(n == 0)
+        return {};
+
+        vector<string> board(n, string(n, '.'));
+
+        solve(board, 0);
+
+        return result;
     }
 };
