@@ -1,40 +1,43 @@
 class Solution {
 public:
-    bool dfs(vector<unordered_set<int>> &gr, vector<bool> &vis, int s, int p)
+    int n;
+    bool bfs(map<int, vector<int>>&mp, int start, int end)
     {
-        // cout<<s;
-        if(vis[s]) return true;
-        vis[s] = true;
-        for(auto e: gr[s])
-        {   
-            if(e!=p and dfs(gr, vis, e, s)) 
+        vector<bool> visited(n+1,false);
+        queue<int> que;
+        que.push(start);
+
+        while(!que.empty())
+        {
+            int curr  = que.front();
+            que.pop();
+            visited[curr] = true;
+            if(curr == end)
             return true;
+
+            for(int &x : mp[curr])
+            {
+                if(!visited[x])
+                que.push(x);
+            }
         }
         return false;
     }
     vector<int> findRedundantConnection(vector<vector<int>>& edges) {
-        int n = edges.size();
-        vector<unordered_set<int>> gr(n+1);
-        for(auto &v:edges)
+        map<int, vector<int>> mp;
+        n = edges.size();
+
+        for(int i=0; i<n; i++)
         {
-            gr[v[0]].insert(v[1]);
-            gr[v[1]].insert(v[0]);
+            int u = edges[i][0];
+            int v = edges[i][1];
+
+            if(mp.find(u) != mp.end() and mp.find(v) != mp.end() and bfs(mp,u,v))
+            return edges[i];
+
+            mp[u].push_back(v);
+            mp[v].push_back(u);
         }
-
-        for(int i = n-1; i>=0;i--)
-        {
-            auto ed = edges[i];
-            vector<bool> vis1(n+1, false);
-            vector<bool> vis2(n+1, false);
-            gr[ed[0]].erase(ed[1]);
-            gr[ed[1]].erase(ed[0]);
-
-            if(!dfs(gr, vis1, ed[0], 0) and !dfs(gr, vis2, ed[1], 0))
-            return ed;
-
-            gr[ed[0]].insert(ed[1]);
-            gr[ed[1]].insert(ed[0]);
-        }
-        return {0,0};
+        return {};
     }
 };
