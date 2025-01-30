@@ -1,29 +1,28 @@
 class Solution {
 public:
     vector<int> deckRevealedIncreasing(vector<int>& deck) {
-        int n= deck.size();
+        int n  = deck.size();
         vector<int> result(n,0);
 
         bool skip = false;
 
         int i=0;
         int j=0;
-         sort(begin(deck), end(deck));
+
+        sort(begin(deck), end(deck));
+
         while(i<n)
         {
-
-            if(result[j] == 0 )
+            if(result[j] == 0)
             {
                 if(skip == false)
                 {
-                    result[j]  = deck[i];
+                    result[j] = deck[i];
                     i++;
                 }
-                skip =! skip;
-
+                skip = !skip;
             }
             j = (j+1)%n;
-
         }
         return result;
     }
