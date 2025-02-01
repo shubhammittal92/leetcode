@@ -12,27 +12,25 @@
 class BSTIterator {
     stack<TreeNode*> st;
 public:
-
-
+    
     BSTIterator(TreeNode* root) {
-        pushAll(root);
+        pushall(root);
     }
     
     int next() {
-        TreeNode *tmp = st.top();
+        TreeNode* tmp  = st.top();
         st.pop();
-        pushAll(tmp->right);
-        return tmp->val;
+        pushall(tmp->right);
+        return(tmp->val);
     }
     
     bool hasNext() {
         return !st.empty();
-
     }
 
     private:
-    void pushAll(TreeNode *node) {
-        for (; node != NULL; st.push(node), node = node->left);
+    void pushall(TreeNode* node){
+    for(; node != NULL; st.push(node), node = node->left);
     }
 };
 
