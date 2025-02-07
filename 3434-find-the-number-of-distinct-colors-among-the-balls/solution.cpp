@@ -1,41 +1,30 @@
 class Solution {
 public:
     vector<int> queryResults(int limit, vector<vector<int>>& queries) {
-        unordered_map<int, int> ballColors; // stores the color of each ball
-        unordered_set<int> distinctColors;  // stores the distinct colors
-        vector<int> result;
+        int n = queries.size();
+        vector<int> result(n);
+        unordered_map<int,int> colormp;
+        unordered_map<int,int> ballmp;
 
-        for (const auto& query : queries) {
-            int ball = query[0];
-            int color = query[1];
+        for(int i=0; i<n; i++)
+        {
+            int ball = queries[i][0];
+            int color = queries[i][1];
 
-            // If the ball already has a color, remove that color from the distinct set
-            if (ballColors.find(ball) != ballColors.end()) {
-                int oldColor = ballColors[ball];
-                bool colorStillExists = false;
+            if(ballmp.count(ball))
+            {
+                int prevcolor = ballmp[ball];
+                colormp[prevcolor]--;
 
-                // Check if the old color still exists in any other ball
-                for (const auto& pair : ballColors) {
-                    if (pair.second == oldColor && pair.first != ball) {
-                        colorStillExists = true;
-                        break;
-                    }
-                }
+                if(colormp[prevcolor] == 0)
+                colormp.erase(prevcolor);
 
-                if (!colorStillExists) {
-                    distinctColors.erase(oldColor);
-                }
             }
+            ballmp[ball] = color;
+            colormp[color]++;
 
-            // Set the new color for the ball
-            ballColors[ball] = color;
-            // Add the new color to the distinct set
-            distinctColors.insert(color);
-
-            // Store the number of distinct colors in the result
-            result.push_back(distinctColors.size());
+            result[i] = colormp.size();
         }
-
         return result;
     }
 };
