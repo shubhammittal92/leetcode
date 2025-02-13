@@ -1,7 +1,7 @@
 class Solution {
 public:
     int minOperations(vector<int>& nums, int k) {
-        priority_queue<long long, vector<long long>, greater<long long>> pq(nums.begin(), nums.end()); // Min-heap
+        priority_queue<long long, vector<long long>, greater<long long>> pq(nums.begin(), nums.end()); 
 
         int operations = 0;
 
@@ -11,8 +11,8 @@ public:
             long long y = pq.top();
             pq.pop();
 
-            long long newElement = x * 2 + y;
-            pq.push(newElement);
+            long long nw = x * 2 + y;
+            pq.push(nw);
 
             operations++;
         }
