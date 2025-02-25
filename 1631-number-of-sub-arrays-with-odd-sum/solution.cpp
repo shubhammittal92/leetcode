@@ -1,24 +1,28 @@
-class Solution {         
+class Solution {
 public:
-     long long mod = 1e9+7;
+   int m = 1e9 + 7;
     int numOfSubarrays(vector<int>& arr) {
-        long long  oddcnt = 0 , ans =0, evencnt = 1;
-        long long  n = arr.size();
-        long long prevsum =0;
-      
-      for( int i=0 ; i<n; i++){
-              prevsum += arr[i];
-              if( prevsum%2==1){  
-       
-                   ans += evencnt;
-                   oddcnt++;                   
-              }
-              else{
-            
-               ans += oddcnt;
-               evencnt++;
-              }
-         }
-         return ans%mod ;
-    }    
-};  
+     int n = arr.size();
+     int count =0;
+     int odd =0;
+     int even =1;
+    int sum=0;
+     for(int i=0; i<n; i++)
+     {
+        sum += arr[i];
+
+        if(sum%2 == 0)
+        {
+            count = (count + odd) %m;
+            even++;
+        }
+        else
+        {
+            count = (count + even) %m;
+            odd++;
+        }
+     }
+     return count;
+
+    }
+};
