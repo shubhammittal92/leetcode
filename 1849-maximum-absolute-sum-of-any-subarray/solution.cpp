@@ -1,21 +1,23 @@
 class Solution {
 public:
     int maxAbsoluteSum(vector<int>& nums) {
-        int box1=0,box2=0;
-        int ans=0;
-        for(auto a:nums)
-        {
-            box1+=a;
-            box2+=a;
-            ans=max({ans,box1,abs(box2)});
-            if(box1<0)
-            {
-                box1=0;
-            }
+        int n = nums.size();
 
-            if(box2 >0)
-            box2=0;
+        int maxsum = nums[0];
+        int minsum = nums[0];
+
+        int currsummax = nums[0];
+        int currsummin = nums[0];
+
+        for(int i=1; i<n; i++)
+        {
+            currsummax = max(nums[i], currsummax + nums[i]);
+            maxsum = max(maxsum, currsummax);
+
+            currsummin = min(nums[i], currsummin + nums[i]);
+            minsum = min(minsum, currsummin);
         }
-        return ans;
+
+        return max(maxsum , abs(minsum));
     }
 };
