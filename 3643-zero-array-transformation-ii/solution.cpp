@@ -1,44 +1,66 @@
 class Solution {
 public:
-    bool f(vector<int>& nums, vector<vector<int>>& queries, int k)
-    {
-        int n = nums.size();
-        vector<int>freq(n+1,0);
+    int n;
+    int Q;
 
-        for(int j=0; j<k; j++)
-        {
-            int left = queries[j][0];
-            int right = queries[j][1];
-            int val = queries[j][2];
-            freq[left] += val;
-            freq[right+1] -=val;
+    bool checkWithDifferenceArrayTeq(vector<int>& nums, vector<vector<int>>& queries, int k) {
+        vector<int> diff(n, 0);
+
+       
+        for(int i = 0; i <= k; i++) {
+            int l = queries[i][0];
+            int r   = queries[i][1];
+            int x     = queries[i][2];
+
+            diff[l] += x;
+            if(r+1 < n)
+                diff[r+1] -= x;
         }
 
-        int op=0;
-        for(int i=0; i<n; i++)
-        {
-            op += freq[i];
-            if(op < nums[i])
-            return false;
-        }
-        return true;
-    }
-    int minZeroArray(vector<int>& nums, vector<vector<int>>& queries) {
-        int ans=-1;
-        int start=0;
-        int end = queries.size();
-        while(start <= end)
-        {
-            int mid = (start+end)/2;
-            int check = f(nums, queries, mid);
-            if(check)
-            {
-                ans=mid;
-                end = mid-1;
+        int cumSum = 0;
+        
+        for(int i = 0; i < n; i++) {
+            cumSum += diff[i];
+
+            diff[i] = cumSum;
+
+            if(nums[i] - diff[i] > 0) { 
+                return false;
             }
-            else
-            start = mid+1;
         }
-        return ans;
+
+        return true;
+
+    }
+
+    int minZeroArray(vector<int>& nums, vector<vector<int>>& queries) {
+        n = nums.size();
+        Q = queries.size();
+
+        auto lambda = [](int x) {
+            return x == 0;
+        };
+
+        if(all_of(begin(nums), end(nums), lambda)) {
+            return 0; 
+        }
+
+        int l = 0;
+        int r = Q-1;
+        int k = -1;
+        while(l <= r) {
+            int mid = l + (r-l)/2;
+
+            if(checkWithDifferenceArrayTeq(nums, queries, mid) == true) {
+                k = mid+1; 
+                r = mid-1;
+            } else {
+                 l = mid+1;
+            }
+        }
+
+        return k;
     }
 };
+
+
