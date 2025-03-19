@@ -6,15 +6,16 @@ public:
         
         for (int i = 0; i <= n - 3; ++i) {
             if (nums[i] == 0) {
-                // Perform flip on nums[i], nums[i+1], and nums[i+2]
+              
                 nums[i] ^= 1;
                 nums[i+1] ^= 1;
                 nums[i+2] ^= 1;
                 operations++;
+                cout<<nums[i]<<nums[i+1]<<nums[i+2]<<endl;
             }
         }
         
-        // Check the last two elements to ensure they are all 1s
+      
         for (int i = n - 2; i < n; ++i) {
             if (nums[i] == 0) {
                 return -1;
