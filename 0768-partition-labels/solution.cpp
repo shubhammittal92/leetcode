@@ -1,21 +1,29 @@
 class Solution {
 public:
     vector<int> partitionLabels(string s) {
-        map<int,int>last;
-        int n=s.size();
-        for(int i=0; i<n; i++)
-        last[s[i]-'a']=i;
-        vector<int>ans;
-        int start=0, maxindex=0;
+        int n = s.length();
+        vector<int> result;
+
+        vector<int> mp(26, -1);
         for(int i=0; i<n; i++)
         {
-            maxindex=max(maxindex,last[s[i]-'a']);
-            if(i== maxindex)
-            {
-                ans.push_back(i-start+1);
-                start=i+1;
-            }
+            int idx = s[i] - 'a';
+            mp[idx] = i;
         }
-        return ans;
+        int i=0;
+        int start=0;
+        int end =0;
+        while(i < n)
+        {
+            end = max(end, mp[s[i]-'a']);
+
+            if(i == end)
+            {
+                result.push_back(end-start+1);
+                start = end+1;
+            }
+            i++;
+        }
+        return result;
     }
 };
