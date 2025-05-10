@@ -1,25 +1,32 @@
 class Solution {
 public:
     long long minSum(vector<int>& nums1, vector<int>& nums2) {
-        long long sum1 = 0LL, sum2=0LL;
-        int count1 =0, count2=0; 
-        for(int x : nums1)
-        {
-            sum1+=x;
-            if(x==0)
-                count1++;
+        long long sum1 = 0;
+        long long sum2 = 0;
+
+        long long zero1 = 0;
+        long long zero2 = 0;
+
+        for(int &num : nums1) {
+            sum1 += num;
+            if(num == 0) {
+                zero1 += 1;
+                sum1 += 1;
+            }
         }
-        for(int x : nums2)
-        {
-            sum2+=x;
-            if(x==0)
-                count2++;
+
+        for(int &num : nums2) {
+            sum2 += num;
+            if(num == 0) { 
+                zero2 += 1;
+                sum2 += 1;
+            }
         }
-        if(count1==0 && sum2+count2>sum1)
-            return -1;
-        if(count2==0 && sum1+count1>sum2)
-            return -1;
+
+        if((sum1 < sum2 && zero1 == 0) || (sum2 < sum1 && zero2 == 0)) {
+          return -1;
+        }
         
-        return max(sum1+count1, sum2+count2);
+        return max(sum1, sum2);
     }
 };
