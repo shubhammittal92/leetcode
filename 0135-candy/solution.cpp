@@ -2,27 +2,36 @@ class Solution {
 public:
     int candy(vector<int>& ratings) {
         int n = ratings.size();
-        vector<int> l2r(n,1);
-        vector<int>r2l(n,1);
-        for(int i=1; i<n; i++)
+        int candy = n;
+
+        int i=1;
+        while(i < n)
         {
-            if(ratings[i] > ratings[i-1])
+            if(ratings[i] == ratings[i-1])
             {
-                l2r[i]= max(l2r[i], l2r[i-1]+1);
+                i++;
+                continue;
             }
 
-        }
+            int peak =0;
+            while(ratings[i] > ratings[i-1])
+            {
+                peak++;
+                candy += peak;
+                i++;
+                if(i == n) return candy;
+            }
 
-        for(int i= n-2; i>=0; i--)
-        {
-            if(ratings[i] > ratings[i+1])
-            r2l[i] = max(r2l[i], r2l[i+1]+1);
+            int valley = 0;
+            while(i<n and ratings[i] < ratings[i-1])
+            {
+                valley++;
+                candy += valley;
+                i++;
+            }
+
+            candy -= min(peak, valley);
         }
-        int result = 0;
-        for(int i=0; i<n; i++)
-        {
-            result += max(l2r[i] , r2l[i]);
-        }
-        return result;
+         return candy;
     }
 };
