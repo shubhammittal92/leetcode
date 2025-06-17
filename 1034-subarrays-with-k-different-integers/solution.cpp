@@ -1,26 +1,27 @@
 class Solution {
 public:
-int sub(vector<int>& nums, int k)
-{
-    int n=nums.size();
-    unordered_map<int,int> map;
-    int count =0, start=0, end=0;
-    while(end < n)
+    int sub(vector<int>& nums, int k)
     {
-        map[nums[end]]++;
-        while(map.size() > k)
+        int n = nums.size();
+        unordered_map<int,int> map;
+        int count =0, start=0, end=0;
+        while(end < n)
         {
-            map[nums[start]]--;
-              if (map[nums[start]] == 0) {  
+            map[nums[end]]++;
+            while(map.size() > k)
+            {
+                map[nums[start]]--;
+                if(map[nums[start]] == 0)
+                {
                     map.erase(nums[start]);
                 }
                 start++;
+            }
+            count += end-start+1;
+            end++;
         }
-        count += end-start+1;
-        end++;
+        return count;
     }
-    return count;
-}
     int subarraysWithKDistinct(vector<int>& nums, int k) {
         return sub(nums,k) - sub(nums,k-1);
     }
