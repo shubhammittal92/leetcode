@@ -1,27 +1,29 @@
 class Solution {
 public:
     vector<int> maxSubsequence(vector<int>& nums, int k) {
-        vector<int>sum;
-        priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
-        for(int i=0; i<nums.size(); i++)
+        int n = nums.size();
+        if(k == n)
+        return nums;
+
+        vector<pair<int,int>> vec(n);
+        for(int i=0; i<n; i++)
         {
-            pq.push({nums[i],i});
-            if(pq.size()>k)
-            pq.pop();
+            vec[i] = make_pair(i, nums[i]);
         }
 
-priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq2;
-        while(!pq.empty())
+        auto lamda = [](auto &p1, auto &p2)
         {
-     pq2.push({pq.top().second,pq.top().first});
-          pq.pop();
-        }
+            return p1.second > p2.second;
+        };
 
-        while(!pq2.empty())
+        sort(begin(vec), end(vec), lamda);
+        sort(begin(vec), begin(vec)+k);
+
+        vector<int> result;
+        for(int i=0; i<k; i++)
         {
-            sum.push_back(pq2.top().second);
-            pq2.pop();
+            result.push_back(vec[i].second);
         }
-        return sum;
+        return result;
     }
 };
