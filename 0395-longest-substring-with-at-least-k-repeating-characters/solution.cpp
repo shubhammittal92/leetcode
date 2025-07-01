@@ -1,25 +1,40 @@
 class Solution {
 public:
     int longestSubstring(string s, int k) {
-        return longest(s,k,0,s.length());
-    }
+        if(s.size() < k) return 0;
 
-    int longest(string s, int k, int start, int end)
-    {
-        if(end-start < k) return 0;
-        int count[26] = {0};
-        for(int i = start; i< end; i++)
-        count[s[i]-'a']++;
-
-        for(int i = start; i<end; i++)
+        unordered_map<char, int> freq;
+        for(char c : s)
         {
-            if(count[s[i]-'a'] < k)
+            freq[c]++;
+        }
+
+        bool valid = true;
+        for(auto &pair: freq)
+        {
+            if(pair.second < k)
             {
-                int left = longest(s,k,start,i);
-                int right=  longest(s,k,i+1,end);
-                return max(left,right);
+                valid = false;
+                break;
             }
         }
-        return end-start;
+        if(valid)
+        return s.size();
+
+
+        int max_len =0;
+        int start =0;
+        for(int end =0; end < s.size(); end++)
+        {
+            char c = s[end];
+            if(freq[c] < k){
+            max_len = max(max_len, longestSubstring(s.substr(start, end-start),k));
+            start = end+1;
+            }
+        }
+max_len = max(max_len, longestSubstring(s.substr(start), k));
+        
+        return max_len;
+
     }
 };
