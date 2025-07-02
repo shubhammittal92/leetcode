@@ -1,32 +1,7 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
 class Solution {
 public:
-    TreeNode* lowestcommon(TreeNode* root, int src, int dest) {
-        if(!root)
-            return NULL;
-        
-        if(root->val == src || root->val == dest)
-            return root;
-        
-        TreeNode* l = lowestcommon(root->left,  src, dest);
-        TreeNode* r = lowestcommon(root->right, src, dest);
-        
-        if(l && r)
-            return root;
-        
-        return l ? l : r;
-    }
-     bool findpath(TreeNode* LCA, int target, string& path) {
+
+    bool findPath(TreeNode* LCA, int target, string& path) {
         if(LCA == NULL) {
             return false;
         }
@@ -35,17 +10,17 @@ public:
             return true;
         }
 
-    
+        //explore Left
         path.push_back('L');
-        if(findpath(LCA->left, target, path) == true) {
+        if(findPath(LCA->left, target, path) == true) {
             return true;
         }
 
         path.pop_back();
 
-      
+        //explore right
         path.push_back('R');
-        if(findpath(LCA->right, target, path) == true) {
+        if(findPath(LCA->right, target, path) == true) {
             return true;
         }
 
@@ -53,24 +28,31 @@ public:
 
         return false;
     }
+
     string getDirections(TreeNode* root, int startValue, int destValue) {
-        TreeNode* LCA = lowestcommon(root, startValue, destValue);
-
-        string lcatosrc = "";
-        string lcatodest = "";
-
-        findpath(LCA, startValue, lcatosrc);
-        findpath(LCA, destValue, lcatodest);
         
-        string result = "";
+        string rootToSrc  = "";
+        string rootToDst = "";
 
-           for(int i = 0; i < lcatosrc.length(); i++) {
+        findPath(root, startValue, rootToSrc); //O(n)
+        findPath(root, destValue,  rootToDst); //O(n)
+
+
+        int l = 0; //commonPathLength
+        while(l < rootToSrc.length() && l < rootToDst.length() && rootToSrc[l] == rootToDst[l]) {
+            l++;
+        }
+
+        string result = "";
+        //Add "U"
+        for(int i = 0; i < rootToSrc.length() - l; i++) {
             result.push_back('U');
         }
 
-        result += lcatodest;
+        for(int i = l; i < rootToDst.length(); i++) {
+            result.push_back(rootToDst[i]);
+        }
 
         return result;
-
     }
 };
