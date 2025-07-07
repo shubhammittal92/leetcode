@@ -1,30 +1,40 @@
 class Solution {
 public:
-
-static bool cmp(vector<int>&a, vector<int>&b)
-{
-    if(a[1]<b[1]) return true;
-    else if(a[1]==b[1]) return a[0]<b[0];
-    return false;
-}
     int maxEvents(vector<vector<int>>& events) {
-        sort(events.begin(), events.end(), cmp);
-        int cnt=0;
-        set<int> days;
-        for(int i=0; i<=100000; ++i)
-        days.insert(i);
+        int n = events.size();
 
-        for(auto &event: events)
+        sort(begin(events), end(events));
+
+        priority_queue<int,vector<int>, greater<int>> pq;
+        int day = events[0][0];
+        int i=0;
+        int count=0;
+
+        while(!pq.empty() || i < n)
         {
-            int s=event[0], e=event[1];
-            auto it= days.lower_bound(s);
-            if(it == days.end() || *it > e)
-            continue;
-            else{
-                ++cnt;
-                days.erase(it);
+if(pq.empty()) {
+                day = events[i][0];
             }
+            while(i < n and events[i][0] == day)
+            {
+                pq.push(events[i][1]);
+                i++;
+            }
+
+            if(!pq.empty())
+            {
+                pq.pop();
+                count++;
+            }
+
+            day++;
+
+            while(!pq.empty() and pq.top() < day)
+            {
+                pq.pop();
+            }
+            
         }
-        return cnt;
+        return count;
     }
 };
