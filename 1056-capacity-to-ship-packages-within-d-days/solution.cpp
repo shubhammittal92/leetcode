@@ -1,42 +1,37 @@
 class Solution {
 public:
-
-bool solve(vector<int>&weights, int days, int capacity)
-{
-    int sum=0, day=1;
-    for(int i=0; i<weights.size(); i++)
+    
+    int possible_to_ship(vector<int>& weights, int capacity)
     {
-        if(sum + weights[i] <= capacity)
-        sum += weights[i];
-        else
-
+        int n = weights.size();
+        int days =1, load =0;
+        for(int i=0; i<n; i++)
         {
-            sum=0;
-            sum += weights[i];
-            day++;
-        }
-    }
-    return day <= days;
-}
-    int shipWithinDays(vector<int>& weights, int days) {
-        int low = -1, high =0, ans;
-
-        for(int i=0; i<weights.size(); i++)
-        {
-            low = max(low, weights[i]);
-            high += weights[i];
-        }
-
-        while(low <= high)
-        {
-            int mid = (high+low)/2;
-            if(solve(weights,days,mid))
+            if(load + weights[i] > capacity)
             {
-                ans=mid;
-                high=mid-1;
+                days += 1;
+                load = weights[i];
             }
             else
-            low=mid+1;
+            {
+                load += weights[i];
+            }
+        }
+        return days;
+    }
+    int shipWithinDays(vector<int>& weights, int days) {
+        int low  = *max_element(weights.begin(), weights.end());
+        int high = accumulate(weights.begin(), weights.end(),0);
+        int ans = low;
+        while(low <= high)
+        {
+            int mid = (low+high)/2;
+            if(possible_to_ship(weights,mid) <= days)
+            {
+                ans = mid;
+                high = mid-1;
+            }
+            else low = mid+1;
         }
         return ans;
     }
