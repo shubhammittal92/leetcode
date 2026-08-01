@@ -1,21 +1,23 @@
 class Solution {
 public:
-   void check(int ind, vector<int> &arr, vector<vector<int>> &ans, vector<int>&v, int target)
-   {
-    if(target == 0)
-     {
-        ans.push_back(v);
-        return;
-     }
-     for(int i = ind; i<arr.size(); i++)
-     {
-        if(i>ind and arr[i] == arr[i-1] ) continue;
-        if(target<arr[i])break;
-        v.push_back(arr[i]);
-        check(i+1,arr,ans,v,target-arr[i]);
-        v.pop_back();
-     }
-   }
+    
+    void check(int ind, vector<int> &arr, vector<vector<int>> &ans, vector<int>&v, int target)
+    {
+        if(target == 0)
+        {
+            ans.push_back(v);
+            return;
+        }
+        for(int i = ind; i<arr.size(); i++)
+        {
+            if(i>ind and arr[i] == arr[i-1]) continue;
+            if(target < arr[i]) break;
+            v.push_back(arr[i]);
+            check(i+1,arr,ans,v,target-arr[i]);
+            v.pop_back();
+        }
+    }
+    
     vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
         sort(candidates.begin(), candidates.end());
         vector<vector<int>>ans;
