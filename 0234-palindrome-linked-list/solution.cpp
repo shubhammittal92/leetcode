@@ -10,20 +10,21 @@
  */
 class Solution {
 public:
-
-ListNode* reverselinkedlist(ListNode* head)
-{
-    ListNode* curr = head;
-    ListNode* prev = NULL;
-    while(curr != NULL)
+    
+    ListNode* reverselinkedlist(ListNode* head)
     {
-        ListNode* temp = curr->next;
-        curr->next = prev;
-        prev= curr;
-        curr  = temp;
+        ListNode* curr = head;
+        ListNode* prev = NULL;
+
+        while(curr != NULL)
+        {
+            ListNode* temp = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr= temp;
+        }
+        return prev;
     }
-    return prev;
-}
     bool isPalindrome(ListNode* head) {
         if(head == NULL || head->next == NULL)
         return true;
@@ -32,7 +33,6 @@ ListNode* reverselinkedlist(ListNode* head)
         ListNode* fast = head;
 
         while(fast->next !=NULL and fast->next->next != NULL)
-
         {
             slow = slow->next;
             fast = fast->next->next;
@@ -41,6 +41,7 @@ ListNode* reverselinkedlist(ListNode* head)
         ListNode* newhead = reverselinkedlist(slow->next);
         ListNode* first = head;
         ListNode* second = newhead;
+
         while(second != NULL)
         {
             if(first->val != second->val)
@@ -48,11 +49,14 @@ ListNode* reverselinkedlist(ListNode* head)
                 reverselinkedlist(newhead);
                 return false;
             }
+
             first = first->next;
             second = second->next;
         }
 
         reverselinkedlist(newhead);
         return true;
+
+        
     }
 };
