@@ -20,13 +20,13 @@ public:
             slow = slow->next;
             fast = fast->next->next;
         }
+
         if(prevslow == NULL)
-          return NULL;
+        return NULL;
 
-          prevslow->next = slow->next;
-          delete(slow);
+        prevslow->next = slow->next;
+        delete(slow);
 
-          return head;
-
+        return head;
     }
 };
