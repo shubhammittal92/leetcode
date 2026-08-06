@@ -13,6 +13,7 @@ public:
                 continue;
             }
 
+
             int peak =0;
             while(ratings[i] > ratings[i-1])
             {
@@ -22,16 +23,16 @@ public:
                 if(i == n) return candy;
             }
 
-            int valley = 0;
+
+            int valley =0;
             while(i<n and ratings[i] < ratings[i-1])
             {
                 valley++;
                 candy += valley;
                 i++;
             }
-
             candy -= min(peak, valley);
         }
-         return candy;
+        return candy;
     }
 };
