@@ -6,17 +6,18 @@ public:
         int cnt=0;
         int ans=0;
         int n = nums.size();
-        while(j<n)
+        while(j < n)
         {
             if(nums[j] == 0)
             cnt++;
 
             if(cnt <= k)
             {
-                ans = max(ans,j-i+1);
+                ans = max(ans, j-i+1);
                 j++;
             }
-            else{
+            else
+            {
                 while(cnt > k)
                 {
                     if(nums[i] == 0)
