@@ -8,12 +8,12 @@ public:
         for(int i=0; i<n; i++)
         {
             if(st.empty())
-            result[i]=-1;
+            result[i] = -1;
             else{
-                while(!st.empty() and arr[st.top()]> arr[i])
-                 st.pop();
+                while(!st.empty() and arr[st.top()] > arr[i])
+                st.pop();
 
-                 result[i] = st.empty() ? -1 : st.top();
+                result[i] = st.empty() ? -1 : st.top();
             }
             st.push(i);
         }
@@ -25,15 +25,16 @@ public:
         vector<int> result(n);
         stack<int> st;
 
-        for(int i=n-1; i>=0; i--)
+        for(int i=n-1; i >=0; i--)
         {
             if(st.empty())
-            result[i]=n;
+            result[i] =n;
+
             else{
                 while(!st.empty() and arr[st.top()] >= arr[i])
-                 st.pop();
+                st.pop();
 
-                 result[i] = st.empty() ? n : st.top();
+                result[i] = st.empty() ? n : st.top();
             }
             st.push(i);
         }
@@ -45,17 +46,16 @@ public:
         vector<int> nsr = getnsr(arr,n);
 
         long long sum =0;
-        int m= 1e9+7;
+        int m = 1e9+7;
         for(int i=0; i<n; i++)
         {
-            long long d1 = i-nsl[i];
+            long long d1 = i - nsl[i];
             long long d2 = nsr[i]-i;
             long long total = d1*d2;
             long long sumi = arr[i]*total;
 
-            sum = (sum + sumi)%m; 
+            sum = (sum + sumi)%m;
         }
         return sum;
-
     }
 };
