@@ -1,77 +1,74 @@
 class Solution {
+private:
+    vector<int> nextGreater(vector<int>& nums) {
+        int n = nums.size();
+        stack<int> st;
+        vector<int> nge(n);
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && nums[st.top()] < nums[i]) st.pop();
+            nge[i] = st.empty() ? n : st.top();
+            st.push(i);
+        }
+        return nge;
+    }
+
+    vector<int> prevGreater(vector<int>& nums) {
+        int n = nums.size();
+        stack<int> st;
+        vector<int> pge(n);
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && nums[st.top()] <= nums[i]) st.pop();
+            pge[i] = st.empty() ? -1 : st.top();
+            st.push(i);
+        }
+        return pge;
+    }
+
+    vector<int> prevSmaller(vector<int>& arr) {
+        int n = arr.size();
+        stack<int> st;
+        vector<int> ans(n);
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && arr[st.top()] >= arr[i]) st.pop();
+            ans[i] = st.empty() ? -1 : st.top();
+            st.push(i);
+        }
+        return ans;
+    }
+
+    vector<int> nextSmaller(vector<int>& arr) {
+        int n = arr.size();
+        stack<int> st;
+        vector<int> ans(n);
+        for (int i = n - 1; i >= 0; i--) {
+            while (!st.empty() && arr[st.top()] > arr[i]) st.pop();
+            ans[i] = st.empty() ? n : st.top();
+            st.push(i);
+        }
+        return ans;
+    }
+
 public:
-    long long subArrayRanges(vector<int>& arr) {
-        int n= arr.size();
-        vector<int>left(n),right(n);
-        // subarray minsum
-        stack<pair<int,int>>st1;
-        for(int i=0; i<n; i++)
-        {
-            int count=1;
-            while(!st1.empty() and st1.top().first>arr[i])
-            {
-                count += st1.top().second;
-                st1.pop();
-            }
-            st1.push({arr[i],count});
-            left[i]=count;
-        }
-  while (!st1.empty())
-            st1.pop();
+    long long subArrayRanges(vector<int>& nums) {
+        int n = nums.size();
+        vector<int> nge = nextGreater(nums);
+        vector<int> pge = prevGreater(nums);
+        vector<int> nse = nextSmaller(nums);
+        vector<int> pse = prevSmaller(nums);
 
-             for(int i=n-1; i>=0; i--)
-        {
-            int count=1;
-            while(!st1.empty() and st1.top().first>=arr[i])
-            {
-                count += st1.top().second;
-                st1.pop();
-            }
-            st1.push({arr[i],count});
-            right[i]=count;
-        }
-        long long minres = 0;
-        for(int i=0; i<n; i++)
-        {
-            long long ans = (left[i]*right[i]);
-            ans = (ans*arr[i]);
-            minres = (minres+ans);
-        }
-        // subarray maxsum
-        stack<pair<int,int>>st2;
+        long long largest = 0, smallest = 0;
 
-        for(int i=0; i<n; i++)
-        {
-            int count=1;
-            while(!st2.empty() and st2.top().first<arr[i])
-            {
-                count+=st2.top().second;
-                st2.pop();
-            }
-            st2.push({arr[i],count});
-            left[i]=count;
+        for (int i = 0; i < n; i++) {
+            int left = i - pge[i], right = nge[i] - i;
+            largest += left * 1LL * right * nums[i];
         }
-           while (!st2.empty())
-            st2.pop();
 
-             for(int i=n-1; i>=0; i--)
-        {
-            int count=1;
-            while(!st2.empty() and st2.top().first<=arr[i])
-            {
-                count+=st2.top().second;
-                st2.pop();
-            }
-            st2.push({arr[i],count});
-            right[i]=count;
+        for (int i = 0; i < n; i++) {
+            int left = i - pse[i], right = nse[i] - i;
+            smallest += left * 1LL * right * nums[i];
         }
-        long long int maxres = 0;
-        for(int i=0; i<n; i++)
-        {
-            long long ans = (left[i]*right[i]);
-            ans = (ans*arr[i]);
-            maxres = (maxres+ans);
-        }
-           return maxres-minres;
+
+        long long ans = largest - smallest;
+        return ans;
     }
 };
