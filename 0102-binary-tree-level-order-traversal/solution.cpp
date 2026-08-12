@@ -12,7 +12,7 @@
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
-        vector<vector<int>>ans;
+        vector<vector<int>> ans;
         if(root == NULL)
         return ans;
         queue<TreeNode*>q;
@@ -25,15 +25,14 @@ public:
             {
                 TreeNode* node = q.front();
                 q.pop();
-                if(node->left!=NULL)
+                if(node->left != NULL)
                 q.push(node->left);
-                if(node->right!=NULL)
+                if(node->right != NULL)
                 q.push(node->right);
                 v.push_back(node->val);
             }
             ans.push_back(v);
         }
         return ans;
-
     }
 };
