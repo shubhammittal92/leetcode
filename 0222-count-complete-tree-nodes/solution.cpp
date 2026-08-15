@@ -11,27 +11,46 @@
  */
 class Solution {
 public:
-    int countNodes(TreeNode* root) {
-        if(root == NULL)
+     int leftheight(TreeNode* root)
+     {
+        if(!root)
         return 0;
 
-        int res=0;
-        queue<TreeNode*>q;
-        q.push(root);
-        while(!q.empty())
+        int lh =0;
+        TreeNode* temp = root;
+        while(temp)
         {
-            for(int i=0; i<q.size(); i++)
-            {
-                res++;
-                TreeNode *p = q.front();
-                q.pop();
-
-                if(p->left != NULL)
-                q.push(p->left);
-                if(p->right != NULL)
-                q.push(p->right);
-            }
+            temp = temp->left;
+            lh++;
         }
-        return res;
+        return lh;
+     }
+
+     int rightheight(TreeNode* root){
+        if(!root)
+        return 0;
+
+        int rh =0;
+
+        TreeNode* temp = root;
+        while(temp)
+        {
+            temp = temp->right;
+            rh++;
+        }
+        return rh;
+     }
+    int countNodes(TreeNode* root) {
+        if(!root)
+        return 0;
+
+        int lh = leftheight(root);
+        int rh = rightheight(root);
+        if(lh == rh)
+        return pow(2,lh) - 1;
+
+
+        return 1 + countNodes(root->left) + countNodes(root->right);
     }
+
 };
