@@ -1,47 +1,51 @@
 class LRUCache {
 public:
-    list<int> dll;
-    map<int, pair<list<int>::iterator, int>> cache;
-    int capacity;
-
+    
+    vector<pair<int, int>> cache;
+    int n;
+    
     LRUCache(int capacity) {
-        this->capacity = capacity;
-    }
-
-    void makemostrecentlyused(int key)
-    {
-        dll.erase(cache[key].first);
-        dll.push_front(key);
-        cache[key].first = dll.begin();
+        n = capacity;
     }
     
     int get(int key) {
-        if(!cache.count(key))
+        
+        for(int i = 0; i<cache.size(); i++) {
+            
+            if(cache[i].first == key) {
+                int val = cache[i].second;
+                
+                pair<int, int> temp = cache[i];
+                cache.erase(cache.begin()+i);
+                cache.push_back(temp);
+                
+                return val;
+            }
+            
+        }
+        
         return -1;
-
-        makemostrecentlyused(key);
-        return cache[key].second;
+        
     }
     
     void put(int key, int value) {
-        if(cache.count(key))
-        {
-            cache[key].second = value;
-            makemostrecentlyused(key);
+        
+        for(int i = 0; i<cache.size(); i++) {
+            
+            if(cache[i].first == key) {
+                cache.erase(cache.begin()+i);
+                cache.push_back({key, value});
+                return;
+            }
         }
-        else
-        {
-            dll.push_front(key);
-            cache[key] = {dll.begin(), value};
-            capacity--;
+        
+        if(cache.size() == n) {
+            cache.erase(cache.begin());
+            cache.push_back({key, value});
+        } else {
+            cache.push_back({key, value});
         }
-
-        if(capacity < 0)
-        {
-            cache.erase(dll.back());
-            dll.pop_back();
-            capacity++;
-        }
+        
     }
 };
 
