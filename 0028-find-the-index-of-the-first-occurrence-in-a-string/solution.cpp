@@ -1,21 +1,23 @@
 class Solution {
 public:
     int strStr(string haystack, string needle) {
-        int h=haystack.size();
-        int n=needle.size();
-        int nindex=0;
-        for(int i=0; i<h; i++){
-            if(haystack[i] == needle[nindex])
-            nindex++;
-            else
-            {
-                i=i-nindex;
-                nindex=0;
+        int m = haystack.length();
+        int n = needle.length();
+        
+        for(int i = 0; i <= m-n; i++) { //haystack
+            
+            for(int j = 0; j < n; j++) { //needle
+                
+                if(haystack[i+j] != needle[j])
+                    break;
+                
+                if(j == n-1)
+                    return i;
+                
             }
-
-            if(nindex==n)
-            return i-n+1;
+            
         }
+        
         return -1;
     }
 };
