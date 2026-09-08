@@ -1,25 +1,31 @@
 class Solution {
 public:
     int findPairs(vector<int>& nums, int k) {
-        unordered_map<int,int> a;
-
-        for(int i: nums)
-        a[i]++;
-
-        int ans=0;
-
-        for(auto x:a)
+        sort(nums.begin(), nums.end());
+        int j=1;
+        int i=0;
+        int ans =0;
+        while(i < nums.size() and j<nums.size())
         {
-            if(k == 0)
+            if(nums[j]-nums[i] == k)
             {
-                if(x.second>1)
                 ans++;
+                j++;
+                i++;
+                while(j<nums.size() and nums[j] == nums[j-1])
+                {
+                    j++;
+                }
             }
-
-            else if(a.find(x.first+k)!=a.end())
-            ans++;
+            else if(nums[j]-nums[i]>k)
+            {
+                i++;
+                if(j-i == 0)
+                j++;
+            }
+            else
+            j++;
         }
         return ans;
-        
     }
 };
