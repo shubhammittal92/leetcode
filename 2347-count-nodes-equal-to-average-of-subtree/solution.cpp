@@ -17,22 +17,23 @@ public:
         if(!root)
         return {0,0};
 
-         pair<int, int> p1= solve(root->left);
-         pair<int, int> p2 = solve(root->right);
+        pair<int, int> p1 = solve(root->left);
+        pair<int,int> p2 = solve(root->right);
 
         int totalsum = p1.first + p2.first + root->val;
+
         int totalcount = p1.second + p2.second + 1;
 
         int avg = totalsum/totalcount;
 
-if(avg == root->val)
-result += 1;
 
-return {totalsum,totalcount};
+        if(avg == root->val)
+        result += 1;
+
+        return {totalsum ,  totalcount};
     }
-
     int averageOfSubtree(TreeNode* root) {
-        result=0;
+        result =0;
         solve(root);
         return result;
     }
