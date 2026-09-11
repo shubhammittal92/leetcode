@@ -10,37 +10,38 @@
  */
 class Solution {
 public:
-    ListNode* findnth(ListNode* temp, int k)
-    {
-        int cnt=1;
-        while(temp != NULL)
-        {
-            if(cnt == k) return temp;
-            cnt++;
-            temp = temp->next;
-        }
-        return temp;
-    }
     ListNode* rotateRight(ListNode* head, int k) {
-        if(head == NULL || k ==0)
+        if(!head || !head->next || k == 0)
         return head;
+
+        int length =1;
         ListNode* tail = head;
-        int length = 1;
-         while(tail->next != NULL)
-         {
+
+        while(tail->next)
+        {
             tail = tail->next;
-            length += 1;
+            length++;
+        }
 
-         }
-         if(k % length == 0) return head;
+        k = k % length;
 
-         k = k%length;
-         tail->next = head;
+        if(k == 0)
+        return head;
 
-         ListNode* newlast  = findnth(head, length-k);
+        tail->next = head;
 
-         head = newlast->next;
-         newlast->next = NULL;
-         return head;
+        int steps = length - k;
+        ListNode* newTail = head;
+
+        for(int i=1; i < steps; i++)
+        {
+            newTail = newTail->next;
+
+        }
+
+        ListNode* newHead = newTail->next;
+        newTail->next = NULL;
+
+        return newHead;
     }
 };
