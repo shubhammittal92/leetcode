@@ -1,47 +1,46 @@
 class Solution {
 public:
+    int m, n;
+    typedef pair<int, int> P;
+    vector<vector<int>> directions{{0, 1}, {0, -1}, {-1, 0}, {1, 0}};
     vector<vector<int>> updateMatrix(vector<vector<int>>& mat) {
-        int n= mat.size();
-        int m= mat[0].size();
-        vector<vector<int>> dis(n, vector<int>(m,0));
-        vector<vector<int>> v(n,vector<int>(m+1,0));
-        queue<pair<pair<int,int>, int>> q;
-
-        for(int i=0; i<n; i++)
-        {
-            for(int j=0; j<m; j++)
-            {
-                if(mat[i][j] == 0)
-                {
-                    q.push({{i,j},0});
-                    v[i][j]=1;
+        m = mat.size();
+        n = mat[0].size();
+        queue<P> que;
+        vector<vector<int>> dist(m, vector<int>(n, -1));
+        
+        for(int i = 0; i<m; i++) {
+            for(int j = 0; j<n; j++) {
+                if(mat[i][j] == 0) {
+                    dist[i][j] = 0;
+                    que.push({i, j});
                 }
             }
         }
-        int dr[] = {-1,1,0,0};
-        int dc[] = {0,0,1,-1};
-
-        while(!q.empty())
-        {
-            int x= q.front().first.first;
-            int y= q.front().first.second;
-            int steps= q.front().second;
-            q.pop();
-
-            dis[x][y] = steps;
-
-            for(int i=0; i<4; i++)
-            {
-                int nx = x + dr[i];
-                int ny = y + dc[i];
-
-                if(nx>=0 and nx<n and ny>=0 and ny<m  and mat[nx][ny]==1 and !v[nx][ny])
-                {
-                    v[nx][ny]=1;
-                    q.push({{nx,ny},steps+1});
+        
+        auto isSafe = [](int& i, int& j, int& m, int& n) {
+            return i>=0 && i<m && j>=0 && j<n;
+        };
+        
+        while(!que.empty()) {
+            P p = que.front();
+            que.pop();
+            
+            for(auto &dir : directions) {
+                int i = p.first  + dir[0];
+                int j = p.second + dir[1];
+                
+                if(isSafe(i, j, m, n)) {
+                    if(dist[i][j] == -1) {
+                        que.push({i, j});
+                        dist[i][j] = 1 + dist[p.first][p.second];
+                    }
                 }
             }
+            
         }
-        return dis;
+        
+        return dist;
+        
     }
 };
