@@ -1,54 +1,63 @@
 class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
-        if(grid.empty()) return 0;
-        int n = grid.size(), m = grid[0].size();
-        queue<pair<pair<int,int>,int>> q;
-        vector<vector<int>> vis(n,vector<int>(m,0));
+        
+
+        int n = grid.size();
+        int m = grid[0].size();
+
+        queue<pair<int,int>> q;
+        int fresh =0;
+
         for(int i=0; i<n; i++)
         {
             for(int j=0; j<m; j++)
             {
                 if(grid[i][j] == 2)
                 {
-                    q.push({{i,j},0});
-                    vis[i][j] = 2;
+                    q.push({i,j});
                 }
-                else
-                vis[i][j] =0;
+                else if(grid[i][j] == 1)
+                fresh++;
             }
         }
-        int tm = 0;
-        int row[] = {-1,0,1,0};
-        int col[] = {0,1,0,-1};
-        while(!q.empty())
-        {
-            int r = q.front().first.first;
-            int c = q.front().first.second;
-            int t = q.front().second;
-            tm= max(tm,t);
-            q.pop();
-            for(int i=0; i<4; i++)
-            {
-                int nrow = r + row[i];
-                int ncol = c + col[i];
 
-                if(nrow >= 0 and nrow < n and ncol >=0 and ncol < m and vis[nrow][ncol] != 2 and grid[nrow][ncol] == 1)
+        int time =0;
+
+        int dx[4] = {-1,0,1,0};
+        int dy[4] = {0,1,0,-1};
+
+        while(!q.empty() and fresh > 0 )
+        {
+            int size = q.size();
+
+            for(int i=0; i<size; i++)
+            {
+                int r = q.front().first;
+                int c = q.front().second;
+                q.pop();
+
+                for(int j=0; j < 4; j++)
                 {
-                    q.push({{nrow,ncol}, t+1});
-                    vis[nrow][ncol]=2;
+                    int nr = r + dx[j];
+                    int nc = c + dy[j];
+
+                    if(nr >= 0 and nr < n and nc >= 0 and nc < m and grid[nr][nc] == 1)
+                    {
+                        grid[nr][nc] = 2;
+                        fresh--;
+
+                        q.push({nr,nc});
+                    }
+
                 }
             }
+            time++;
+        }
 
-        }
-        for(int i=0; i<n; i++)
-        {
-            for(int j=0; j<m; j++)
-            {
-                if(vis[i][j] != 2 and grid[i][j] == 1 )
-                return -1;
-            }
-        }
-        return tm;
+        if(fresh > 0)
+        return -1;
+
+        return time;
     }
 };
