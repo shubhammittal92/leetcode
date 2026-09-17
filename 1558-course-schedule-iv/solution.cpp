@@ -1,45 +1,55 @@
 class Solution {
 public:
-
-    bool dfs(unordered_map<int, vector<int>>& adj, int src, int dest, vector<bool>& visited) {
-        visited[src] = true;
-
-        if(src == dest) {
-            return true;
+    vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {
+        unordered_map<int, vector<int>> adj;
+        vector<int> indegree(numCourses, 0);
+        for(auto &edge : prerequisites)
+        {
+            int u = edge[0];
+            int v = edge[1];
+            adj[u].push_back(v);
+            indegree[v]++;
         }
 
-        bool isReacheable = false;
-        for(auto &adjNode : adj[src]) {
-            if(!visited[adjNode]) {
-                isReacheable = isReacheable || dfs(adj, adjNode, dest, visited);
+        queue<int> que;
+        for(int i=0; i < numCourses; i++)
+        {
+            if(!indegree[i])
+            {
+                que.push(i);
             }
         }
 
-        return isReacheable;
-    }
+        unordered_map<int, unordered_set<int>> mp;
+        while(!que.empty())
+        {
+            int node = que.front();
+            que.pop();
 
-    vector<bool> checkIfPrerequisite(int numCourses, vector<vector<int>>& prerequisites, vector<vector<int>>& queries) {
-        unordered_map<int, vector<int>> adj;
+  for (auto &ngbr : adj[node]) {
+              
+                mp[ngbr].insert(node);
+                for (auto &prereq : mp[node]) { 
+                    mp[ngbr].insert(prereq);
+                }
 
-        for(auto &edge : prerequisites) {
-            int u = edge[0];
-            int v = edge[1];
-
-            adj[u].push_back(v);
+                indegree[ngbr]--;
+                if (!indegree[ngbr]) {
+                    que.push(ngbr);
+                }
+            }
         }
 
         int Q = queries.size();
-        vector<bool> result(Q);
+        vector<bool> result(Q, false);
+        for (int i = 0; i < Q; i++) {
+            int src  = queries[i][0];
+            int dest = queries[i][1];
 
-        for(int i = 0; i < Q; i++) {
-            int u = queries[i][0]; 
-            int v = queries[i][1]; 
-
-            vector<bool> visited(numCourses, false);
-            result[i] = dfs(adj, u, v, visited); 
+            bool isReachable = mp[dest].contains(src);
+            result[i] = isReachable;
         }
 
         return result;
     }
 };
-
