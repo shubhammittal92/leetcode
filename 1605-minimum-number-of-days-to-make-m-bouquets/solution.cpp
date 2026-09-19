@@ -1,46 +1,41 @@
 class Solution {
 public:
-
-bool possible(vector<int> &arr, int day, int m, int k) {
-    int n = arr.size(); //size of the array
-    int cnt = 0;
-    int noOfB = 0;
-    // count the number of bouquets:
-    for (int i = 0; i < n; i++) {
-        if (arr[i] <= day) {
-            cnt++;
+    int getNumOfBouquets(vector<int>& bloomDay, int mid, int k) {
+        int numOfBouquets = 0;
+        int consecutive_count = 0;
+        
+        for (int i = 0; i < bloomDay.size(); i++) {
+            if (bloomDay[i] <= mid) {
+                consecutive_count++;
+            } else {
+                consecutive_count = 0;
+            }
+            if (consecutive_count == k) {
+                numOfBouquets++;
+                consecutive_count = 0;
+            }
         }
-        else {
-            noOfB += (cnt / k);
-            cnt = 0;
+        return numOfBouquets;
+    }
+
+
+    int minDays(vector<int>& bloomDay, int m, int k) {
+   int start_day = *min_element(begin(bloomDay), end(bloomDay));
+        int end_day   = *max_element(begin(bloomDay), end(bloomDay));
+
+        int minDays = -1;
+
+        while (start_day <= end_day) {
+            int mid = start_day + (end_day - start_day)/2;
+
+            if (getNumOfBouquets(bloomDay, mid, k) >= m) {
+                minDays = mid;
+                end_day = mid - 1;
+            } else {
+                start_day = mid + 1;
+            }
         }
+
+        return minDays;
     }
-    noOfB += (cnt / k);
-    return noOfB >= m;
-}
-    int minDays(vector<int>& arr, int m, int k) {
-     long long val = m*1LL*k*1LL;
-     int n= arr.size();
-     if(val >n) return -1;
-
-     int mini = INT_MAX, maxi = INT_MIN;
-    for (int i = 0; i < n; i++) {
-        mini = min(mini, arr[i]);
-        maxi = max(maxi, arr[i]);   
-    }
-
-      //apply binary search:
-    int low = mini, high = maxi;
-    while (low <= high) {
-        int mid = low + (high - low) / 2;
-        if (possible(arr, mid, m, k)) {
-            high = mid - 1;
-        }
-        else low = mid + 1;
-    }
-    return low;
-
-    }
-
-
 };
