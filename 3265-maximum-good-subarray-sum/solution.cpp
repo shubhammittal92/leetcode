@@ -1,32 +1,33 @@
-const long long int INF =1e15;
 class Solution {
 public:
     long long maximumSubarraySum(vector<int>& nums, int k) {
-        int n = nums.size();
+        unordered_map<long long, long long> mp;
 
-        long long  ans= -INF;
-        map<int, long long> min_sum;
+        long long prefix = 0;
+        long long ans = LLONG_MIN;
 
-        long long sum=0;
+        for (long long x : nums) {
 
-        for(int j=0; j<n; j++)
-        {
-            sum += nums[j];
+            // Current x can pair with x-k
+            if (mp.count(x - k)) {
+                ans = max(ans, prefix + x - mp[x - k]);
+            }
 
-            int can1 = nums[j] + k;
-            int can2 = nums[j] - k;
+            // Current x can pair with x+k
+            if (mp.count(x + k)) {
+                ans = max(ans, prefix + x - mp[x + k]);
+            }
 
-            if(min_sum.find(can1) != min_sum.end())
-            ans=max(ans,sum-min_sum[can1]);
+            // Store the minimum prefix sum before x
+            if (!mp.count(x)) {
+                mp[x] = prefix;
+            } else {
+                mp[x] = min(mp[x], prefix);
+            }
 
-            if(min_sum.find(can2) != min_sum.end())
-            ans=max(ans, sum-min_sum[can2]);
-
-            if(min_sum.find(nums[j] ) != min_sum.end() )
-            min_sum[nums[j]] =min(min_sum[nums[j]] , sum - nums[j]);
-            else
-            min_sum[nums[j]] = sum - nums[j];
+            prefix += x;
         }
-        return ans == -INF ?0 : ans;
+
+        return ans == LLONG_MIN ? 0 : ans;
     }
 };
