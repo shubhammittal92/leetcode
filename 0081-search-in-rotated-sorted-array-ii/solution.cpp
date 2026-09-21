@@ -5,7 +5,7 @@ public:
 
         while(l <= h)
         {
-            int mid =  (l+h)/2;
+            int mid = (l+h)/2;
 
             if(nums[mid] == target)
             return true;
@@ -16,6 +16,7 @@ public:
                 h--;
                 continue;
             }
+
 
             if(nums[l] <= nums[mid])
             {
