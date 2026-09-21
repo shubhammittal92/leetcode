@@ -16,7 +16,7 @@ public:
     }
     int rob(vector<int>& nums) {
         int n = nums.size();
-        memset(t,-1, sizeof(t));
+        memset(t,-1,sizeof(t));
         return solve(nums,0,n);
     }
 };
