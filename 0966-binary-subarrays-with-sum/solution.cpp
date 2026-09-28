@@ -1,7 +1,7 @@
 class Solution {
 public:
     int numSubarraysWithSum(vector<int>& nums, int goal) {
-        int prefix_zeros = 0;
+         int prefix_zeros = 0;
         int window_sum = 0;
         int count = 0;
         
