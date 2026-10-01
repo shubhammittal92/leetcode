@@ -1,7 +1,7 @@
 class Solution {
 public:
     string simplifyPath(string path) {
-        stack<string>st;
+        stack<string> st;
         string res;
         for(int i=0; i<path.size(); i++)
         {
@@ -24,8 +24,7 @@ public:
             else
             st.push(temp);
         }
-
-          while(!st.empty())
+        while(!st.empty())
         {
             res = "/" + st.top() + res;
             st.pop();
@@ -33,6 +32,5 @@ public:
         if(res.size() == 0)
         return "/";
         return res;
-        
     }
 };
