@@ -1,33 +1,33 @@
 class Solution {
 public:
     long long maximumSubarraySum(vector<int>& nums, int k) {
-        unordered_map<long long, long long> mp;
+        #define ll long long
+        ll n = nums.size();
 
-        long long prefix = 0;
-        long long ans = LLONG_MIN;
+        vector<ll> prefsum(n, 0);
+        prefsum[0] = nums[0];
+        for (int i = 1; i < n; i++)
+            prefsum[i] = prefsum[i-1] + nums[i];   // '=' is clearer than '+='
 
-        for (long long x : nums) {
+        unordered_map<ll, ll> mp;
+        mp[nums[0]] = 0;                           // prefix before index 0
 
-            // Current x can pair with x-k
-            if (mp.count(x - k)) {
-                ans = max(ans, prefix + x - mp[x - k]);
-            }
+        ll ans = -1e15;
+        for (int j = 1; j < n; j++) {
+            ll exp1 = (ll)nums[j] - k;             // partner value 1
+            ll exp2 = (ll)nums[j] + k;             // partner value 2  ← fixed
 
-            // Current x can pair with x+k
-            if (mp.count(x + k)) {
-                ans = max(ans, prefix + x - mp[x + k]);
-            }
+            if (mp.find(exp1) != mp.end())
+                ans = max(ans, prefsum[j] - mp[exp1]);
+            if (mp.find(exp2) != mp.end())
+                ans = max(ans, prefsum[j] - mp[exp2]);
 
-            // Store the minimum prefix sum before x
-            if (!mp.count(x)) {
-                mp[x] = prefix;
-            } else {
-                mp[x] = min(mp[x], prefix);
-            }
-
-            prefix += x;
+            if (mp.find(nums[j]) != mp.end())
+                mp[nums[j]] = min(mp[nums[j]], prefsum[j-1]);
+            else
+                mp[nums[j]] = prefsum[j-1];
         }
 
-        return ans == LLONG_MIN ? 0 : ans;
+        return (ans == -1e15 ? 0 : ans);
     }
 };
