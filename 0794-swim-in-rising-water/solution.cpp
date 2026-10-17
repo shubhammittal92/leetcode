@@ -1,38 +1,48 @@
 class Solution {
 public:
-    int swimInWater(vector<vector<int>>& grid) {
-        int n=grid.size();
-        int m = grid[0].size();
+    int n;
+    vector<vector<int>> directions{{1,0}, {-1,0},{0,1} , {0,-1}};
+    bool visited[50][50];
 
-        priority_queue<vector<int>,vector<vector<int>>, greater<vector<int>>>pq;
-        pq.push({grid[0][0], 0,0});
-        vector<vector<int>>vis(n,vector<int>(m,0));
-        vis[0][0]=1;
-        // vector<int>dr{0,-1,0,1,0};
-         int dr[] = {-1, 0, 1, 0};
-        int dc[] = {0, 1, 0, -1};
-        while(!pq.empty())
+    bool reachable(vector<vector<int>>& grid, int i, int j, int mid)
+    {
+        if(i < 0 || i >= n || j < 0 || j >= n || visited[i][j] || grid[i][j] > mid)
+        return false;
+
+        visited[i][j] = true;
+
+        if(i == n-1 and j == n-1)
+        return true;
+
+        for(vector<int> &dir : directions)
         {
-            vector<int>top = pq.top();
-            pq.pop();
+            int new_i = i + dir[0];
+            int new_j = j + dir[1];
 
-            int t= top[0];
-
-            int x=top[1], y=top[2];
-
-            if(x == n-1 and y== n-1) return t;
-
-           for(int i=0; i<4; i++)
-           {
-               int nx = x + dr[i];
-               int ny = y + dc[i];
-           
-               if(nx >=0 and ny >=0 and nx < n and ny < n and vis[nx][ny] == 0){
-               vis[nx][ny] = 1;
-               pq.push({max(t,grid[nx][ny]),nx,ny});
-           }
-           }
+            if(reachable(grid, new_i, new_j, mid))
+            return true;
         }
-        return -1;
+        return false;
+    }
+    int swimInWater(vector<vector<int>>& grid) {
+        n = grid.size();
+
+        int l = grid[0][0], r = n*n-1;
+        int result =0;
+
+        while(l <= r)
+        {
+            int mid = l + (r-l)/2;
+            memset(visited,0,sizeof(visited));
+
+            if(reachable(grid,0,0,mid))
+            {
+                result = mid;
+                r = mid-1;
+            }
+            else
+            l = mid+1;
+        }
+        return result;
     }
 };
