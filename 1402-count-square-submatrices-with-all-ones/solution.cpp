@@ -13,11 +13,10 @@ public:
         if (t[i][j] != -1)
             return t[i][j];
 
-       
         int right = solve(i, j + 1, grid, t);
-     
+       
         int diagonal = solve(i + 1, j + 1, grid, t);
-    
+        
         int below = solve(i + 1, j, grid, t);
 
         return t[i][j] = 1 + min({right, diagonal, below});
@@ -36,4 +35,3 @@ public:
         return result;
     }
 };
-
