@@ -10,47 +10,43 @@
  */
 class Solution {
 public:
-   
-   ListNode* merge2(ListNode* l1, ListNode* l2)
-   {
-    if(!l1)
-    return l2;
+     ListNode* mergeTwoSortedLists(ListNode* l1, ListNode* l2) {
+        if(!l1)
+            return l2;
+        if(!l2)
+            return l1;
 
-    if(!l2)
-    return l1;
-
-    if(l1->val <= l2->val)
-    {
-        l1->next = merge2(l1->next, l2);
-        return l1;
-    }
-    else{
-        l2->next = merge2(l1,l2->next);
-        return l2;
-    }
-    return NULL;
-   }
-   ListNode* partition(int start, int end, vector<ListNode*>& lists)
-   {
-    if(start == end)
-       return lists[start];
-
-    if(start > end)
-    return NULL;
-
-
-    int mid = start + (end-start)/2;
-
-    ListNode* l1 = partition(start, mid, lists);
-    ListNode* l2 = partition(mid+1, end, lists);
-
-    return merge2(l1,l2);
-   }
-    ListNode* mergeKLists(vector<ListNode*>& lists) {
-        int n  = lists.size();
-        if(n == 0)
+        if(l1->val <= l2->val) {
+            l1->next = mergeTwoSortedLists(l1->next, l2);
+            return l1;
+        } else {
+            l2->next = mergeTwoSortedLists(l1, l2->next);
+            return l2;
+        }
+        
         return NULL;
-
-        return partition(0,n-1,lists);
+    }
+    
+    ListNode* partitionAndMerge(int start, int end, vector<ListNode*>& lists) {
+        if(start == end)
+            return lists[start];
+        
+        if(start > end)
+            return NULL;
+        
+        int mid = start + (end-start)/2;
+        
+        ListNode* l1 = partitionAndMerge(start, mid, lists);
+        ListNode* l2 = partitionAndMerge(mid+1, end, lists);
+        
+        return mergeTwoSortedLists(l1, l2);
+    }
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+         int n = lists.size();
+        
+        if(n == 0)
+            return NULL;
+        
+        return partitionAndMerge(0, n-1, lists);
     }
 };
