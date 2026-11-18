@@ -1,46 +1,45 @@
 class Solution {
 public:
     vector<string> findAllRecipes(vector<string>& recipes, vector<vector<string>>& ingredients, vector<string>& supplies) {
-        map<string, int> indegree;
-        map<string, vector<string>> adj;
-        
-        // Construct adjacency list
-        for(int i = 0; i < ingredients.size(); i++) {
-            for(string ing : ingredients[i]) {
-                adj[ing].push_back(recipes[i]);
-                indegree[recipes[i]]++;
-            }
-        }
-        
-        // Print adjacency list
-        cout << "Adjacency List:\n";
-        for(auto& entry : adj) {
-            cout << entry.first << " -> ";
-            for(string& recipe : entry.second) {
-                cout << recipe << " ";
-            }
-            cout << endl;
-        }
-        
-        queue<string> q;
-        vector<string> ans;
+        int n = recipes.size();
+        unordered_set<string> st(begin(supplies), end(supplies));
 
-        for(string item : supplies) {
-            if(indegree[item] == 0)
-                q.push(item);
-        }
+        //adj
+        unordered_map<string, vector<int>> adj; //ing ---> recipe
 
-        while(!q.empty()) {
-            string item = q.front();
-            q.pop();
 
-            for(string recipe : adj[item]) {
-                if(--indegree[recipe] == 0) {
-                    q.push(recipe);
-                    ans.push_back(recipe);
+        vector<int> indegree(n, 0);
+        for(int i = 0; i < n; i++) {
+            for(string& ing : ingredients[i]) {
+                if(!st.count(ing)) {
+                    adj[ing].push_back(i);
+                    indegree[i]++;
                 }
             }
         }
-        return ans;
+
+        queue<int> que;
+        for(int i = 0; i < n; i++) {
+            if(indegree[i] == 0) {
+                que.push(i);
+            }
+        }
+
+        vector<string> result;
+        while(!que.empty()) {
+            int i = que.front();
+            que.pop();
+            string recipe = recipes[i];
+            result.push_back(recipe);
+
+            for(int &idx : adj[recipe]) {
+                indegree[idx]--;
+                if(indegree[idx] == 0) {
+                    que.push(idx);
+                }
+            }
+        }
+
+        return result;
     }
 };
