@@ -8,7 +8,7 @@ public:
         }
 
         vector<int> indegree(numCourses, 0);
-        for(int i=0; i <numCourses; i++ )
+        for(int i=0; i < numCourses; i++)
         {
             for(auto it : adj[i])
             {
@@ -24,7 +24,6 @@ public:
                 q.push(i);
             }
         }
-
 
         vector<int> topo;
         while(!q.empty())
