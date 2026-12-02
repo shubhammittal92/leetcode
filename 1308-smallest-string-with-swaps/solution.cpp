@@ -1,49 +1,67 @@
 class Solution {
 public:
-    vector<vector<int>>graph;
-    vector<bool>visited;
-    
-    void dfs(int i,vector<int>&index,vector<char>&letters,string &s)
+    vector<int> parent;
+    vector<int> rank;
+
+    int find(int x)
     {
-        visited[i]=true;
-        index.push_back(i);
-        letters.push_back(s[i]);
-        for(int u:graph[i])
+        if (x == parent[x])
+        return x;
+
+        return parent[x] = find(parent[x]);
+    }
+
+    void Union(int x, int y)
+    {
+        int x_parent = find(x);
+        int y_parent = find(y);
+
+        if(x_parent == y_parent)
+          return;
+
+        if(rank[x_parent] > rank[y_parent])
         {
-            if(!visited[u])
-            {
-                dfs(u,index,letters,s);
-            }
+            parent[y_parent] = x_parent;
+        } else if(rank[x_parent] < rank[y_parent])
+        {
+            parent[x_parent] = y_parent;
+        }
+        else
+        {
+            parent[x_parent] = y_parent;
+            rank[y_parent]++;
         }
     }
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
-        int n=s.size();
-        graph.resize(n);
-        visited.resize(n,false);
-        
-        for(auto x:pairs)
+        int n = s.size();
+
+
+        parent.resize(n);
+        rank.assign(n,0);
+        for(int i =0; i<n; i++)
         {
-            graph[x[0]].push_back(x[1]);
-            graph[x[1]].push_back(x[0]);
+            parent[i] = i;
         }
-       
-        for(int i=0;i<n;i++)
-        {
-             vector<int>index;
-            vector<char>letters;
-            if(!visited[i])
-            {
-                dfs(i,index,letters,s);
-            }
-            sort(index.begin(),index.end());
-            sort(letters.begin(),letters.end());
-            
-            for(int i=0;i<index.size();i++)
-            {
-                s[index[i]]=letters[i];
-            }
-        }
-        
-        return s;
+
+        for(auto& p : pairs)
+           Union(p[0], p[1]);
+
+
+        unordered_map<int,vector<int>> mp;
+        for(int i=0; i<n; i++)
+           mp[find(i)].push_back(i);
+
+           for(auto& [root, indices] : mp){
+            string chars;
+            for(int idx : indices)
+                chars += s[idx];
+
+            sort(chars.begin(), chars.end());
+
+            for(int k=0; k < indices.size(); k++)
+                 s[indices[k]] = chars[k];
+           }
+
+           return s;
     }
 };
