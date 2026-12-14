@@ -4,18 +4,18 @@ public:
     bool solve(vector<int>& nums, int n, int idx)
     {
         if(idx == n-1)
-        return true;
-
+           return true;
+        
         if(t[idx] != -1)
-         return t[idx];
+           return t[idx];
 
-         for(int i=1; i<= nums[idx]; i++)
-         {
+        for(int i=1; i <= nums[idx]; i++)
+        {
             if(solve(nums,n,idx+i))
             return t[idx] = true;
-         }
+        }
 
-         return t[idx] = false;
+        return t[idx] = false;
     }
     bool canJump(vector<int>& nums) {
         int n = nums.size();
