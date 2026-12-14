@@ -1,21 +1,35 @@
 class Solution {
 public:
-     int solve(vector<int>&nums, int i, int j) {
-         if(i>j)
-         return 0;
+    int n;
+    int t[23][23];
+    int solve(vector<int>& nums, int l, int r)
+    {
+        if(l > r)
+        return 0;
 
-         if(i ==j)
-         return nums[i];
+        if(l == r)
+        return nums[l];
 
-         int takei = nums[i] - solve(nums,i+1,j);
-         int takej = nums[j] - solve(nums,i,j-1);
+        if(t[l][r] != -1)
+           return t[l][r];
 
-         return max(takei, takej);
-     }
+        int take_left  = nums[l] + min(solve(nums,l+2,r) , solve(nums,l+1, r-1));
 
+        int take_right = nums[r] + min(solve(nums,l,r-2) , solve(nums,l+1,r-1));
 
-    bool PredictTheWinner(vector<int>& nums) {
-        int n=nums.size();
-        return solve(nums, 0, n-1) >=0;
+        return t[l][r] = max(take_left , take_right);
+    }
+    bool predictTheWinner(vector<int>& nums) {
+        
+        memset(t,-1, sizeof(t));
+
+        n = nums.size();
+
+        int total = accumulate(begin(nums), end(nums), 0);
+
+        int player1 = solve(nums, 0, n-1);
+        int player2 = total - player1;
+
+        return player1 >= player2;
     }
 };
