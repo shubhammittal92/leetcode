@@ -4,13 +4,14 @@ public:
     int memo[50001];
     int n;
 
+
     int getnextindex(vector<vector<int>>& array, int l, int currentjobend)
     {
         int r = n-1;
 
         int result = n+1;
 
-        while( l <= r)
+        while(l <= r)
         {
             int mid = l + (r-l)/2;
 
@@ -24,6 +25,7 @@ public:
         }
         return result;
     }
+    
 
     int solve(vector<vector<int>>& array, int i)
     {
@@ -39,7 +41,6 @@ public:
         int nottaken = solve(array, i+1);
 
         return memo[i] = max(taken, nottaken);
-
     }
     int jobScheduling(vector<int>& startTime, vector<int>& endTime, vector<int>& profit) {
         n = startTime.size();
@@ -56,9 +57,8 @@ public:
         }
 
 
-
         sort(begin(array), end(array));
 
-        return solve(array, 0);
+        return solve(array,0);
     }
 };
