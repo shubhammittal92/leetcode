@@ -1,39 +1,62 @@
 class Solution {
 public:
+    int m;
+    int n;
+    vector<vector<int>> result;
+
+    vector<vector<int>> directions{{0,1}, {0,-1} , {1,0}, {-1,0}};
+
+
+   void bfs(vector<vector<int>>& land, int i,  int j, int & r2, int & c2)
+   {
+         queue<pair<int, int>> que;
+         que.push({i,j});
+
+         while(!que.empty())
+         {
+
+            pair <int, int> p = que.front();
+            que.pop();
+
+            r2 = max(r2 , p.first);
+            c2 = max(c2, p.second);
+
+
+            for(auto &dir : directions)
+            {
+                int i_ = p.first + dir[0];
+                int j_ = p.second + dir[1];
+
+
+                if(i_ >= 0 and i_ < m and j_ >= 0 and j_ < n and land[i_][j_] == 1)
+                {
+                    land[i_][j_] = 0;
+                    que.push({i_, j_});
+                }
+            }
+         }
+   }
     vector<vector<int>> findFarmland(vector<vector<int>>& land) {
-        vector<vector<int>> ans;
-        int n = land.size();
-        int m = land[0].size();
-        
-        for (int i = 0; i < n; ++i) {
-            for (int j = 0; j < m; ++j) {
-                if (land[i][j] == 1) {
-                    int farmlandBottomRightRow = i;
-                    int farmlandBottomRightCol = j;
-                    
-                    // Find the bottom-right coordinate of the farmland
-                    while (farmlandBottomRightRow < n && land[farmlandBottomRightRow][j] == 1) {
-                        farmlandBottomRightRow++;
-                    }
-                    farmlandBottomRightRow--;
-                    while (farmlandBottomRightCol < m && land[i][farmlandBottomRightCol] == 1) {
-                        farmlandBottomRightCol++;
-                    }
-                    farmlandBottomRightCol--;
-                    
-                    ans.push_back({i, j, farmlandBottomRightRow, farmlandBottomRightCol});
-                    
-                    // Mark farmland as visited
-                    for (int x = i; x <= farmlandBottomRightRow; ++x) {
-                        for (int y = j; y <= farmlandBottomRightCol; ++y) {
-                            land[x][y] = 0;
-                        }
-                    }
+        m = land.size();
+        n = land[0].size();
+
+
+        for(int i=0; i <m ; i++)
+        {
+            for(int j=0; j<n; j++)
+            {
+                if(land[i][j] == 1)
+                {
+                    int r1 = i;
+                    int c1 = j;
+                    int r2 = -1;
+                    int c2 = -1;
+
+                    bfs(land, i,j,r2,c2);
+                    result.push_back({r1,c1,r2,c2});
                 }
             }
         }
-        
-        return ans;
+        return result;
     }
 };
-
