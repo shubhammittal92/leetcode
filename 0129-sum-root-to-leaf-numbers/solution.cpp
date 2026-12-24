@@ -11,7 +11,7 @@
  */
 class Solution {
 public:
-
+    
     int find(TreeNode* root, int curr)
     {
         if(!root)
@@ -19,12 +19,12 @@ public:
 
         curr = curr*10 + root->val;
 
-
         if(root->left == NULL and root->right == NULL)
         return curr;
 
         int left_num = find(root->left, curr);
         int right_num = find(root->right, curr);
+
 
         return left_num + right_num;
     }
